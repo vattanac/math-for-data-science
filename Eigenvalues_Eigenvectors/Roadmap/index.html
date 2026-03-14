@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalues &amp; Eigenvectors — Complete Learning Roadmap</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --primary: #1a365d;
+    --accent: #2b6cb0;
+    --light-bg: #ebf4ff;
+    --success: #276749;
+    --success-bg: #f0fff4;
+    --warning: #975a16;
+    --warning-bg: #fffff0;
+    --purple: #553c9a;
+    --purple-bg: #faf5ff;
+    --red: #9b2c2c;
+    --red-bg: #fff5f5;
+    --teal: #285e61;
+    --teal-bg: #e6fffa;
+    --orange: #c05621;
+    --orange-bg: #fffaf0;
+    --border: #bee3f8;
+    --text: #2d3748;
+    --gray: #718096;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    background: #fafbff;
+  }
+  h1 {
+    font-size: 2.2em;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 5px;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 15px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 35px;
+    font-size: 1.05em;
+  }
+  h2 {
+    font-size: 1.5em;
+    color: var(--primary);
+    margin-top: 50px;
+    margin-bottom: 15px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 {
+    font-size: 1.15em;
+    color: var(--accent);
+    margin-top: 26px;
+    margin-bottom: 10px;
+  }
+  p { margin-bottom: 14px; }
+
+  /* Phase containers */
+  .phase {
+    border-radius: 14px;
+    padding: 28px;
+    margin: 24px 0;
+  }
+  .phase-pre { background: #fff5f5; border: 2px solid #feb2b2; }
+  .phase-core { background: #ebf4ff; border: 2px solid #90cdf4; }
+  .phase-app { background: #f0fff4; border: 2px solid #9ae6b4; }
+  .phase-adv { background: #faf5ff; border: 2px solid #d6bcfa; }
+  .phase-tool { background: #fffaf0; border: 2px solid #fbd38d; }
+
+  .phase-label {
+    display: inline-block;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .label-pre { background: #fc8181; color: #fff; }
+  .label-core { background: #4299e1; color: #fff; }
+  .label-app { background: #48bb78; color: #fff; }
+  .label-adv { background: #9f7aea; color: #fff; }
+  .label-tool { background: #ed8936; color: #fff; }
+
+  .topic-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 12px 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+  }
+  .topic-card h4 {
+    color: var(--primary);
+    font-size: 1.05em;
+    margin-bottom: 6px;
+  }
+  .topic-card .why {
+    font-style: italic;
+    color: var(--accent);
+    font-size: 0.92em;
+    margin-bottom: 6px;
+  }
+  .topic-card .what {
+    font-size: 0.95em;
+    line-height: 1.65;
+  }
+
+  .math-display {
+    text-align: center;
+    margin: 14px 0;
+    font-size: 1.1em;
+    overflow-x: auto;
+  }
+
+  .importance {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .critical { background: #fc8181; color: #fff; }
+  .important { background: #f6ad55; color: #fff; }
+  .helpful { background: #68d391; color: #fff; }
+  .optional { background: #a0aec0; color: #fff; }
+
+  .connection-box {
+    background: #fff;
+    border: 2px dashed var(--accent);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin: 18px 0;
+    text-align: center;
+  }
+  .connection-box .arrow { font-size: 1.4em; color: var(--accent); }
+
+  .roadmap-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+  }
+  .flow-box {
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.9em;
+    text-align: center;
+    min-width: 130px;
+  }
+  .flow-arrow {
+    font-size: 1.5em;
+    color: var(--accent);
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    padding: 6px 0 6px 30px;
+    position: relative;
+    border-bottom: 1px solid #edf2f7;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 4px;
+    color: var(--accent);
+    font-size: 1.1em;
+  }
+
+  .tip-box {
+    background: var(--warning-bg);
+    border-left: 5px solid var(--warning);
+    padding: 16px 22px;
+    margin: 18px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .tip-box .label {
+    font-weight: bold; color: var(--warning);
+    font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .def-box {
+    background: var(--light-bg);
+    border-left: 5px solid var(--accent);
+    padding: 16px 22px;
+    margin: 18px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .def-box .label {
+    font-weight: bold; color: var(--accent);
+    font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .success-box {
+    background: var(--success-bg);
+    border-left: 5px solid var(--success);
+    padding: 16px 22px;
+    margin: 18px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .success-box .label {
+    font-weight: bold; color: var(--success);
+    font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+  .danger-box {
+    background: var(--red-bg);
+    border-left: 5px solid var(--red);
+    padding: 16px 22px;
+    margin: 18px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .danger-box .label {
+    font-weight: bold; color: var(--red);
+    font-size: 0.85em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.92em;
+  }
+  .comparison-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+  }
+  .comparison-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .comparison-table tr:nth-child(even) td { background: #f7fafc; }
+
+  .toc {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-bottom: 35px;
+  }
+  .toc h3 { color: var(--primary); margin-top: 0; margin-bottom: 10px; }
+  .toc a { color: var(--accent); text-decoration: none; display: block; padding: 2px 0; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .section-label { font-weight: bold; color: var(--primary); margin-top: 10px; font-size: 0.9em; }
+
+  @media (max-width: 700px) {
+    body { padding: 20px 15px; }
+    h1 { font-size: 1.6em; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .roadmap-flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>The Complete Learning Roadmap</h1>
+<p class="subtitle">Everything You Must Know — Before, During &amp; After Eigenvalues &amp; Eigenvectors</p>
+
+<!-- VISUAL ROADMAP -->
+<div class="roadmap-flow">
+  <div class="flow-box" style="background:#fc8181; color:#fff;">Phase 1<br>Prerequisites</div>
+  <div class="flow-arrow">&#10132;</div>
+  <div class="flow-box" style="background:#4299e1; color:#fff;">Phase 2<br>Core Eigen</div>
+  <div class="flow-arrow">&#10132;</div>
+  <div class="flow-box" style="background:#48bb78; color:#fff;">Phase 3<br>Applications</div>
+  <div class="flow-arrow">&#10132;</div>
+  <div class="flow-box" style="background:#9f7aea; color:#fff;">Phase 4<br>Advanced</div>
+  <div class="flow-arrow">&#10132;</div>
+  <div class="flow-box" style="background:#ed8936; color:#fff;">Phase 5<br>Tools &amp; Code</div>
+</div>
+
+<div class="toc">
+  <h3>Table of Contents</h3>
+  <div class="section-label">Phase 1 — Prerequisites (Learn BEFORE Eigenvalues)</div>
+  <a href="#scalars">1.1 Scalars, Vectors &amp; Matrices</a>
+  <a href="#matrix-ops">1.2 Matrix Operations</a>
+  <a href="#determinants">1.3 Determinants</a>
+  <a href="#systems">1.4 Systems of Linear Equations &amp; Gaussian Elimination</a>
+  <a href="#vector-spaces">1.5 Vector Spaces &amp; Subspaces</a>
+  <a href="#lin-independence">1.6 Linear Independence, Span &amp; Basis</a>
+  <a href="#lin-transforms">1.7 Linear Transformations</a>
+  <a href="#rank-nullity">1.8 Rank, Null Space &amp; Rank-Nullity Theorem</a>
+
+  <div class="section-label">Phase 2 — Core Eigenvalue Theory (The Main Topic)</div>
+  <a href="#eigen-def">2.1 Eigenvalue &amp; Eigenvector Definition</a>
+  <a href="#char-eq">2.2 Characteristic Equation &amp; Polynomial</a>
+  <a href="#eigenspaces">2.3 Eigenspaces</a>
+  <a href="#diag">2.4 Diagonalization</a>
+  <a href="#symmetric">2.5 Symmetric Matrices &amp; Spectral Theorem</a>
+  <a href="#pos-def">2.6 Positive Definite Matrices</a>
+
+  <div class="section-label">Phase 3 — Applications (Data Science &amp; Engineering)</div>
+  <a href="#pca-app">3.1 PCA &amp; Dimensionality Reduction</a>
+  <a href="#svd-app">3.2 Singular Value Decomposition (SVD)</a>
+  <a href="#markov-app">3.3 Markov Chains &amp; Stochastic Processes</a>
+  <a href="#diffeq-app">3.4 Differential Equations &amp; Dynamical Systems</a>
+  <a href="#graph-app">3.5 Graph Theory &amp; Network Analysis</a>
+  <a href="#optimization-app">3.6 Optimization &amp; Quadratic Forms</a>
+
+  <div class="section-label">Phase 4 — Advanced Topics</div>
+  <a href="#jordan">4.1 Jordan Normal Form</a>
+  <a href="#generalized">4.2 Generalized Eigenvectors</a>
+  <a href="#numerical">4.3 Numerical Methods for Eigenvalues</a>
+  <a href="#matrix-functions">4.4 Matrix Functions &amp; Exponentials</a>
+  <a href="#perturbation">4.5 Perturbation Theory</a>
+  <a href="#random-matrix">4.6 Random Matrix Theory</a>
+  <a href="#tensors">4.7 Tensor Decompositions</a>
+
+  <div class="section-label">Phase 5 — Tools, Code &amp; Statistics Co-Requisites</div>
+  <a href="#stats-prereq">5.1 Statistics Prerequisites for PCA</a>
+  <a href="#calculus-prereq">5.2 Calculus Prerequisites</a>
+  <a href="#probability-prereq">5.3 Probability Prerequisites</a>
+  <a href="#python-tools">5.4 Python / NumPy / scikit-learn</a>
+  <a href="#study-plan">5.5 Recommended Study Plan &amp; Timeline</a>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- PHASE 1 — PREREQUISITES                                           -->
+<!-- ================================================================== -->
+
+<div class="phase phase-pre">
+<span class="phase-label label-pre">Phase 1 — Prerequisites</span>
+<h2 style="margin-top:10px; border:none;">What You Must Know BEFORE Eigenvalues</h2>
+<p>These are the building blocks. Without them, eigenvalues won't make sense. Think of it like needing to know the alphabet before reading a novel.</p>
+
+<!-- 1.1 -->
+<div class="topic-card" id="scalars">
+  <h4>1.1 Scalars, Vectors &amp; Matrices <span class="importance critical">Critical</span></h4>
+  <p class="why">Why? Because eigenvalues ARE scalars, eigenvectors ARE vectors, and everything operates on matrices.</p>
+  <div class="what">
+    <p><strong>What you need to know:</strong></p>
+    <p><strong>Scalar:</strong> A single number, like \(5\) or \(-3.2\) or \(\pi\). In eigenvalue problems, \(\lambda\) is a scalar.</p>
+    <p><strong>Vector:</strong> An ordered list of numbers. In 2D: \(\mathbf{v} = \begin{pmatrix} 3 \\ -1 \end{pmatrix}\). Think of it as an arrow from the origin to the point \((3, -1)\). Vectors have both <em>magnitude</em> (length) and <em>direction</em>.</p>
+    <div class="math-display">$$\text{Length: } \|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}$$</div>
+    <p><strong>Matrix:</strong> A rectangular grid of numbers. An \(m \times n\) matrix has \(m\) rows and \(n\) columns. Eigenvalues only apply to <strong>square</strong> matrices (\(n \times n\)).</p>
+    <div class="math-display">$$\mathbf{A} = \begin{pmatrix} 2 & 1 & 0 \\ -1 & 3 & 4 \\ 0 & 5 & -2 \end{pmatrix} \quad \text{(3×3 matrix)}$$</div>
+    <p><strong>Key types:</strong> Identity matrix \(\mathbf{I}\) (1's on diagonal, 0's elsewhere), Zero matrix \(\mathbf{0}\), Diagonal matrix, Symmetric matrix (\(\mathbf{A} = \mathbf{A}^T\)), Transpose (\(\mathbf{A}^T\) = rows become columns).</p>
+  </div>
+</div>
+
+<!-- 1.2 -->
+<div class="topic-card" id="matrix-ops">
+  <h4>1.2 Matrix Operations <span class="importance critical">Critical</span></h4>
+  <p class="why">Why? You need these to compute \(\mathbf{A}\mathbf{v}\), \(\mathbf{A} - \lambda\mathbf{I}\), and verify eigenvector solutions.</p>
+  <div class="what">
+    <p><strong>What you need to know:</strong></p>
+    <p><strong>Matrix Addition:</strong> Add corresponding entries. Both matrices must be the same size.</p>
+    <p><strong>Scalar Multiplication:</strong> Multiply every entry by the scalar. When we write \(\lambda\mathbf{v}\), we scale every component of \(\mathbf{v}\) by \(\lambda\).</p>
+    <p><strong>Matrix-Vector Multiplication:</strong> This is the heart of eigenvalue problems. \(\mathbf{A}\mathbf{v}\) produces a new vector:</p>
+    <div class="math-display">$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} ax + by \\ cx + dy \end{pmatrix}$$</div>
+    <p>Each row of \(\mathbf{A}\) gets "dotted" with \(\mathbf{v}\). The result is a new vector.</p>
+    <p><strong>Matrix-Matrix Multiplication:</strong> \((\mathbf{A}\mathbf{B})_{ij} = \text{row } i \text{ of } \mathbf{A} \cdot \text{col } j \text{ of } \mathbf{B}\). Requires: columns of \(\mathbf{A}\) = rows of \(\mathbf{B}\). Not commutative: \(\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}\) in general!</p>
+    <p><strong>Dot Product:</strong> \(\mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n\). If \(\mathbf{u} \cdot \mathbf{v} = 0\), the vectors are <strong>orthogonal</strong> (perpendicular).</p>
+    <p><strong>Matrix Inverse:</strong> \(\mathbf{A}^{-1}\) exists iff \(\det(\mathbf{A}) \neq 0\). Then \(\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}\). For 2×2:</p>
+    <div class="math-display">$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$</div>
+  </div>
+</div>
+
+<!-- 1.3 -->
+<div class="topic-card" id="determinants">
+  <h4>1.3 Determinants <span class="importance critical">Critical</span></h4>
+  <p class="why">Why? The characteristic equation IS a determinant: \(\det(\mathbf{A} - \lambda\mathbf{I}) = 0\). You cannot find eigenvalues without this.</p>
+  <div class="what">
+    <p><strong>What you need to know:</strong></p>
+    <p><strong>2×2 Determinant:</strong></p>
+    <div class="math-display">$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$</div>
+    <p><strong>3×3 Determinant:</strong> Use cofactor expansion along any row or column. Most commonly along the first row:</p>
+    <div class="math-display">$$\det\begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix} = a(ei-fh) - b(di-fg) + c(dh-eg)$$</div>
+    <p><strong>Key properties:</strong> \(\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{A}) \cdot \det(\mathbf{B})\). If \(\det(\mathbf{A}) = 0\), then \(\mathbf{A}\) is <strong>singular</strong> (not invertible, has eigenvalue 0). Swapping two rows flips the sign. Multiplying a row by \(k\) multiplies the determinant by \(k\).</p>
+    <p><strong>Connection to eigenvalues:</strong> \(\det(\mathbf{A}) = \lambda_1 \cdot \lambda_2 \cdots \lambda_n\) (the product of all eigenvalues).</p>
+  </div>
+</div>
+
+<!-- 1.4 -->
+<div class="topic-card" id="systems">
+  <h4>1.4 Systems of Linear Equations &amp; Gaussian Elimination <span class="importance critical">Critical</span></h4>
+  <p class="why">Why? Finding eigenvectors requires solving \((\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0}\), which is a system of linear equations.</p>
+  <div class="what">
+    <p><strong>What you need to know:</strong></p>
+    <p>A system like:</p>
+    <div class="math-display">$$2x + y = 0, \quad x - 3y = 0$$</div>
+    <p>can be written as \(\mathbf{A}\mathbf{x} = \mathbf{b}\). When \(\mathbf{b} = \mathbf{0}\), it's called a <strong>homogeneous</strong> system — and that's exactly what we solve for eigenvectors.</p>
+    <p><strong>Gaussian Elimination (Row Reduction):</strong> Transform the augmented matrix to <strong>Row Echelon Form (REF)</strong> or <strong>Reduced Row Echelon Form (RREF)</strong> using three operations: (1) swap rows, (2) multiply a row by a nonzero scalar, (3) add a multiple of one row to another.</p>
+    <p><strong>Free variables:</strong> Variables that don't correspond to a pivot are "free" — you choose their values. In eigenvector problems, there's always at least one free variable (that's why eigenvectors aren't unique — any scalar multiple works).</p>
+  </div>
+</div>
+
+<!-- 1.5 -->
+<div class="topic-card" id="vector-spaces">
+  <h4>1.5 Vector Spaces &amp; Subspaces <span class="importance important">Important</span></h4>
+  <p class="why">Why? Eigenspaces are subspaces. Understanding the concept deepens your knowledge beyond "just computing."</p>
+  <div class="what">
+    <p><strong>What you need to know:</strong></p>
+    <p>A <strong>vector space</strong> is a set of vectors that is closed under addition and scalar multiplication. \(\mathbb{R}^n\) is the most common example.</p>
+    <p>A <strong>subspace</strong> is a subset that is itself a vector space. Examples: any line through the origin in \(\mathbb{R}^2\), any plane through the origin in \(\mathbb{R}^3\).</p>
+    <p>The set of all eigenvectors for a given eigenvalue \(\lambda\) (plus the zero vector) forms a subspace called the <strong>eigenspace</strong> \(E_\lambda\).</p>
+    <p><strong>Four Fundamental Subspaces</strong> (Strang's framework): Column space, Null space, Row space, Left null space. The null space of \((\mathbf{A} - \lambda\mathbf{I})\) is the eigenspace for \(\lambda\).</p>
+  </div>
+</div>
+
+<!-- 1.6 -->
+<div class="topic-card" id="lin-independence">
+  <h4>1.6 Linear Independence, Span &amp; Basis <span class="importance important">Important</span></h4>
+  <p class="why">Why? You need to determine if eigenvectors are linearly independent (required for diagonalization).</p>
+  <div class="what">
+    <p><strong>Linear Independence:</strong> Vectors \(\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}\) are linearly independent if the only solution to \(c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k = \mathbf{0}\) is \(c_1 = \cdots = c_k = 0\). No vector can be written as a combination of the others.</p>
+    <p><strong>Key Fact:</strong> Eigenvectors corresponding to <em>distinct</em> eigenvalues are always linearly independent. This is why a matrix with \(n\) distinct eigenvalues is always diagonalizable.</p>
+    <p><strong>Span:</strong> The set of all possible linear combinations of a set of vectors.</p>
+    <p><strong>Basis:</strong> A linearly independent set that spans the whole space. A basis for \(\mathbb{R}^n\) has exactly \(n\) vectors. If \(n\) eigenvectors form a basis, the matrix is diagonalizable.</p>
+    <p><strong>Dimension:</strong> The number of vectors in a basis. The dimension of an eigenspace = geometric multiplicity of that eigenvalue.</p>
+  </div>
+</div>
+
+<!-- 1.7 -->
+<div class="topic-card" id="lin-transforms">
+  <h4>1.7 Linear Transformations <span class="importance important">Important</span></h4>
+  <p class="why">Why? A matrix IS a linear transformation. Eigenvectors are the directions that the transformation merely scales.</p>
+  <div class="what">
+    <p>A function \(T: \mathbb{R}^n \to \mathbb{R}^m\) is <strong>linear</strong> if: \(T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})\) and \(T(c\mathbf{u}) = cT(\mathbf{u})\).</p>
+    <p>Every linear transformation can be represented by a matrix: \(T(\mathbf{v}) = \mathbf{A}\mathbf{v}\).</p>
+    <p><strong>Key geometric transformations:</strong></p>
+    <table class="comparison-table">
+      <tr><th>Transformation</th><th>Matrix Example (2D)</th><th>Eigenvalues</th></tr>
+      <tr><td>Scaling by \(k\)</td><td>\(\begin{pmatrix}k & 0 \\ 0 & k\end{pmatrix}\)</td><td>\(\lambda = k\) (double)</td></tr>
+      <tr><td>Stretch x-axis by 2</td><td>\(\begin{pmatrix}2 & 0 \\ 0 & 1\end{pmatrix}\)</td><td>\(\lambda = 2, 1\)</td></tr>
+      <tr><td>Reflection over x-axis</td><td>\(\begin{pmatrix}1 & 0 \\ 0 & -1\end{pmatrix}\)</td><td>\(\lambda = 1, -1\)</td></tr>
+      <tr><td>90° rotation</td><td>\(\begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}\)</td><td>\(\lambda = \pm i\) (complex)</td></tr>
+      <tr><td>Shear</td><td>\(\begin{pmatrix}1 & k \\ 0 & 1\end{pmatrix}\)</td><td>\(\lambda = 1\) (double)</td></tr>
+      <tr><td>Projection onto x-axis</td><td>\(\begin{pmatrix}1 & 0 \\ 0 & 0\end{pmatrix}\)</td><td>\(\lambda = 1, 0\)</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- 1.8 -->
+<div class="topic-card" id="rank-nullity">
+  <h4>1.8 Rank, Null Space &amp; Rank-Nullity Theorem <span class="importance important">Important</span></h4>
+  <p class="why">Why? The null space of \((\mathbf{A} - \lambda\mathbf{I})\) gives you the eigenspace. The rank tells you the dimension of the eigenspace.</p>
+  <div class="what">
+    <p><strong>Rank:</strong> The number of linearly independent rows (or columns) = number of pivots after row reduction.</p>
+    <p><strong>Null Space (Kernel):</strong> The set of all \(\mathbf{v}\) such that \(\mathbf{A}\mathbf{v} = \mathbf{0}\). The eigenspace for \(\lambda\) IS the null space of \((\mathbf{A} - \lambda\mathbf{I})\).</p>
+    <p><strong>Nullity:</strong> Dimension of the null space.</p>
+    <p><strong>Rank-Nullity Theorem:</strong></p>
+    <div class="math-display">$$\text{rank}(\mathbf{A}) + \text{nullity}(\mathbf{A}) = n$$</div>
+    <p>This tells you: if the rank of \((\mathbf{A} - \lambda\mathbf{I})\) is \(r\), then the eigenspace has dimension \(n - r\).</p>
+  </div>
+</div>
+
+</div> <!-- end phase-pre -->
+
+
+<!-- ================================================================== -->
+<!-- PHASE 2 — CORE EIGENVALUE THEORY                                  -->
+<!-- ================================================================== -->
+
+<div class="phase phase-core">
+<span class="phase-label label-core">Phase 2 — Core Eigenvalue Theory</span>
+<h2 id="eigen-def" style="margin-top:10px; border:none;">The Main Topic Itself</h2>
+
+<div class="topic-card">
+  <h4>2.1 Eigenvalue &amp; Eigenvector Definition <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <div class="math-display">$$\mathbf{A}\mathbf{v} = \lambda\mathbf{v}, \quad \mathbf{v} \neq \mathbf{0}$$</div>
+    <p>Covered in your main tutorial. This is the foundation of everything.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="char-eq">
+  <h4>2.2 Characteristic Equation &amp; Polynomial <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <div class="math-display">$$\det(\mathbf{A} - \lambda\mathbf{I}) = 0$$</div>
+    <p>The characteristic polynomial has degree \(n\) for an \(n \times n\) matrix. By the Fundamental Theorem of Algebra, it always has exactly \(n\) roots (counting multiplicity, possibly complex).</p>
+    <p><strong>Cayley-Hamilton Theorem:</strong> Every matrix satisfies its own characteristic equation. If \(p(\lambda) = \lambda^2 - 7\lambda + 10\), then \(\mathbf{A}^2 - 7\mathbf{A} + 10\mathbf{I} = \mathbf{0}\).</p>
+  </div>
+</div>
+
+<div class="topic-card" id="eigenspaces">
+  <h4>2.3 Eigenspaces <span class="importance important">Important</span></h4>
+  <div class="what">
+    <div class="math-display">$$E_\lambda = \ker(\mathbf{A} - \lambda\mathbf{I}) = \{\mathbf{v} \in \mathbb{R}^n : \mathbf{A}\mathbf{v} = \lambda\mathbf{v}\}$$</div>
+    <p>The eigenspace is a subspace. Its dimension (geometric multiplicity) can be 1 to algebraic multiplicity. When geometric &lt; algebraic multiplicity, the matrix is NOT diagonalizable.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="diag">
+  <h4>2.4 Diagonalization <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <div class="math-display">$$\mathbf{A} = \mathbf{P}\mathbf{D}\mathbf{P}^{-1}$$</div>
+    <p>A matrix is diagonalizable iff it has \(n\) linearly independent eigenvectors. Then \(\mathbf{P}\) has eigenvectors as columns and \(\mathbf{D}\) is diagonal with eigenvalues. This makes computing \(\mathbf{A}^k\) and \(e^{\mathbf{A}t}\) trivial.</p>
+    <p><strong>When is a matrix diagonalizable?</strong> (a) \(n\) distinct eigenvalues → always. (b) Symmetric → always. (c) Geometric multiplicity = algebraic multiplicity for all eigenvalues → yes.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="symmetric">
+  <h4>2.5 Symmetric Matrices &amp; Spectral Theorem <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <p>If \(\mathbf{A} = \mathbf{A}^T\) (symmetric), then:</p>
+    <ul>
+      <li>All eigenvalues are <strong>real</strong></li>
+      <li>Eigenvectors for distinct eigenvalues are <strong>orthogonal</strong></li>
+      <li>\(\mathbf{A} = \mathbf{Q}\mathbf{D}\mathbf{Q}^T\) where \(\mathbf{Q}\) is orthogonal (\(\mathbf{Q}^{-1} = \mathbf{Q}^T\))</li>
+    </ul>
+    <div class="math-display">$$\mathbf{A} = \lambda_1 \mathbf{q}_1\mathbf{q}_1^T + \lambda_2 \mathbf{q}_2\mathbf{q}_2^T + \cdots + \lambda_n \mathbf{q}_n\mathbf{q}_n^T$$</div>
+    <p>This is the theoretical backbone of <strong>PCA</strong>. Covariance matrices are symmetric, so PCA always works cleanly.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="pos-def">
+  <h4>2.6 Positive Definite &amp; Semi-Definite Matrices <span class="importance important">Important</span></h4>
+  <div class="what">
+    <p>A symmetric matrix \(\mathbf{A}\) is:</p>
+    <ul>
+      <li><strong>Positive definite:</strong> All eigenvalues \(> 0\). Equivalently: \(\mathbf{x}^T\mathbf{A}\mathbf{x} > 0\) for all \(\mathbf{x} \neq \mathbf{0}\).</li>
+      <li><strong>Positive semi-definite:</strong> All eigenvalues \(\geq 0\). Equivalently: \(\mathbf{x}^T\mathbf{A}\mathbf{x} \geq 0\).</li>
+      <li><strong>Negative definite:</strong> All eigenvalues \(< 0\).</li>
+      <li><strong>Indefinite:</strong> Has both positive and negative eigenvalues.</li>
+    </ul>
+    <p><strong>Why this matters:</strong> Covariance matrices are always positive semi-definite. In optimization, positive definite Hessians mean you're at a minimum. This connects eigenvalues to convexity and machine learning loss landscapes.</p>
+  </div>
+</div>
+
+</div> <!-- end phase-core -->
+
+
+<!-- ================================================================== -->
+<!-- PHASE 3 — APPLICATIONS                                            -->
+<!-- ================================================================== -->
+
+<div class="phase phase-app">
+<span class="phase-label label-app">Phase 3 — Applications</span>
+<h2 style="margin-top:10px; border:none;">Where Eigenvalues Meet the Real World</h2>
+
+<div class="topic-card" id="pca-app">
+  <h4>3.1 PCA &amp; Dimensionality Reduction <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <p><strong>Knowledge needed:</strong> Variance, covariance, covariance matrix, standardization (z-scores), matrix multiplication, eigendecomposition.</p>
+    <p><strong>The PCA Pipeline:</strong></p>
+    <div class="math-display">$$\text{Raw Data} \xrightarrow{\text{center}} \text{Mean-centered} \xrightarrow{\text{compute}} \mathbf{\Sigma} = \frac{1}{n-1}\mathbf{X}^T\mathbf{X} \xrightarrow{\text{eigen}} \lambda_i, \mathbf{v}_i \xrightarrow{\text{project}} \mathbf{X}\mathbf{V}_k$$</div>
+    <p>Related methods: Factor Analysis, Independent Component Analysis (ICA), t-SNE, UMAP (nonlinear alternatives).</p>
+  </div>
+</div>
+
+<div class="topic-card" id="svd-app">
+  <h4>3.2 Singular Value Decomposition (SVD) <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <div class="math-display">$$\mathbf{A} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^T$$</div>
+    <p><strong>The generalization of eigendecomposition to any matrix</strong> (including non-square). Left singular vectors = eigenvectors of \(\mathbf{A}\mathbf{A}^T\). Right singular vectors = eigenvectors of \(\mathbf{A}^T\mathbf{A}\). Singular values = square roots of eigenvalues of \(\mathbf{A}^T\mathbf{A}\).</p>
+    <p><strong>Applications:</strong> Image compression, recommendation systems (Netflix), NLP (LSA), pseudoinverse, low-rank approximation (Eckart-Young theorem).</p>
+  </div>
+</div>
+
+<div class="topic-card" id="markov-app">
+  <h4>3.3 Markov Chains &amp; Stochastic Processes <span class="importance important">Important</span></h4>
+  <div class="what">
+    <p><strong>Knowledge needed:</strong> Probability, transition matrices (columns sum to 1), steady-state concept.</p>
+    <p>The steady state \(\boldsymbol{\pi}\) satisfies \(\mathbf{P}\boldsymbol{\pi} = \boldsymbol{\pi}\), which is an eigenvector equation with \(\lambda = 1\). The Perron-Frobenius theorem guarantees that any positive stochastic matrix has a unique steady state.</p>
+    <p><strong>Applications:</strong> PageRank, weather modeling, population genetics, queueing theory, financial modeling.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="diffeq-app">
+  <h4>3.4 Differential Equations &amp; Dynamical Systems <span class="importance important">Important</span></h4>
+  <div class="what">
+    <p><strong>Knowledge needed:</strong> Calculus (derivatives), exponential functions, systems of ODEs.</p>
+    <div class="math-display">$$\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} \implies \mathbf{x}(t) = \sum_i c_i e^{\lambda_i t}\mathbf{v}_i$$</div>
+    <p><strong>Stability classification:</strong> All \(\text{Re}(\lambda_i) < 0\) → stable node/spiral. Mixed signs → saddle point. All positive → unstable. Imaginary parts → oscillation. This is the foundation of control theory, ecology models, and circuit analysis.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="graph-app">
+  <h4>3.5 Graph Theory &amp; Network Analysis <span class="importance important">Important</span></h4>
+  <div class="what">
+    <p><strong>Knowledge needed:</strong> Graph basics (nodes, edges, adjacency matrix), Laplacian matrix.</p>
+    <p><strong>Key matrices:</strong></p>
+    <ul>
+      <li><strong>Adjacency matrix \(\mathbf{A}\):</strong> Eigenvalues relate to graph properties (bipartiteness, expansion, diameter)</li>
+      <li><strong>Laplacian \(\mathbf{L} = \mathbf{D} - \mathbf{A}\):</strong> Number of zero eigenvalues = number of connected components. Second-smallest eigenvalue (Fiedler value) measures connectivity.</li>
+    </ul>
+    <p><strong>Applications:</strong> Spectral clustering, community detection, graph partitioning, network robustness analysis.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="optimization-app">
+  <h4>3.6 Optimization &amp; Quadratic Forms <span class="importance important">Important</span></h4>
+  <div class="what">
+    <p>A quadratic form \(f(\mathbf{x}) = \mathbf{x}^T\mathbf{A}\mathbf{x}\) appears everywhere in optimization (least squares, SVM, neural networks).</p>
+    <p><strong>Rayleigh Quotient:</strong></p>
+    <div class="math-display">$$R(\mathbf{x}) = \frac{\mathbf{x}^T\mathbf{A}\mathbf{x}}{\mathbf{x}^T\mathbf{x}}$$</div>
+    <p>This is maximized when \(\mathbf{x}\) is the eigenvector with the <strong>largest</strong> eigenvalue, and minimized at the <strong>smallest</strong> eigenvalue. This is literally what PCA computes.</p>
+    <p><strong>Hessian matrix:</strong> In optimization, the Hessian (second derivatives) determines if you're at a min, max, or saddle point — based on its eigenvalues. All positive = minimum. All negative = maximum. Mixed = saddle.</p>
+  </div>
+</div>
+
+</div> <!-- end phase-app -->
+
+
+<!-- ================================================================== -->
+<!-- PHASE 4 — ADVANCED TOPICS                                         -->
+<!-- ================================================================== -->
+
+<div class="phase phase-adv">
+<span class="phase-label label-adv">Phase 4 — Advanced Topics</span>
+<h2 style="margin-top:10px; border:none;">Graduate-Level &amp; Research Topics</h2>
+
+<div class="topic-card" id="jordan">
+  <h4>4.1 Jordan Normal Form <span class="importance helpful">Helpful</span></h4>
+  <div class="what">
+    <p>When a matrix is NOT diagonalizable (geometric multiplicity &lt; algebraic multiplicity), the Jordan form is the "best you can do." It's almost diagonal, with 1's on the superdiagonal in Jordan blocks.</p>
+    <div class="math-display">$$\mathbf{J} = \begin{pmatrix} \lambda & 1 & 0 \\ 0 & \lambda & 1 \\ 0 & 0 & \lambda \end{pmatrix}$$</div>
+    <p>Needed for: solving differential equations with repeated eigenvalues, matrix exponentials of non-diagonalizable matrices.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="generalized">
+  <h4>4.2 Generalized Eigenvectors <span class="importance helpful">Helpful</span></h4>
+  <div class="what">
+    <p>When there aren't enough regular eigenvectors, generalized eigenvectors fill the gap. They satisfy \((\mathbf{A} - \lambda\mathbf{I})^k\mathbf{v} = \mathbf{0}\) for some \(k > 1\). These form the Jordan chains needed for Jordan Normal Form.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="numerical">
+  <h4>4.3 Numerical Methods for Eigenvalues <span class="importance important">Important</span></h4>
+  <div class="what">
+    <p>For large matrices (millions × millions), you can't solve the characteristic polynomial. Instead:</p>
+    <ul>
+      <li><strong>Power Method:</strong> Iteratively multiply by \(\mathbf{A}\) to find the dominant eigenvalue. Converges if there's a clear largest eigenvalue. \(\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k / \|\mathbf{A}\mathbf{x}_k\|\)</li>
+      <li><strong>Inverse Iteration:</strong> Apply power method to \(\mathbf{A}^{-1}\) to find the smallest eigenvalue.</li>
+      <li><strong>QR Algorithm:</strong> The workhorse algorithm. Iteratively factor \(\mathbf{A} = \mathbf{Q}\mathbf{R}\), then form \(\mathbf{R}\mathbf{Q}\). Converges to upper triangular form with eigenvalues on the diagonal. This is what NumPy uses internally.</li>
+      <li><strong>Lanczos / Arnoldi Methods:</strong> For sparse matrices. Find a few eigenvalues (e.g., the top 10) without computing all of them. Essential for large-scale PCA and spectral clustering.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic-card" id="matrix-functions">
+  <h4>4.4 Matrix Functions &amp; Exponentials <span class="importance helpful">Helpful</span></h4>
+  <div class="what">
+    <div class="math-display">$$e^{\mathbf{A}t} = \mathbf{P}\begin{pmatrix} e^{\lambda_1 t} & & \\ & e^{\lambda_2 t} & \\ & & \ddots \end{pmatrix}\mathbf{P}^{-1}$$</div>
+    <p>Any analytic function can be applied to a matrix via its eigenvalues: \(f(\mathbf{A}) = \mathbf{P}\,f(\mathbf{D})\,\mathbf{P}^{-1}\). This includes \(\sin(\mathbf{A})\), \(\cos(\mathbf{A})\), \(\log(\mathbf{A})\), \(\sqrt{\mathbf{A}}\), etc.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="perturbation">
+  <h4>4.5 Perturbation Theory <span class="importance optional">Optional</span></h4>
+  <div class="what">
+    <p>How much do eigenvalues change when the matrix changes slightly? This matters for numerical stability and noisy data.</p>
+    <p><strong>Weyl's Theorem:</strong> For symmetric matrices, if \(\|\mathbf{E}\|\) is small, then eigenvalues of \(\mathbf{A} + \mathbf{E}\) are close to those of \(\mathbf{A}\). This is why PCA is robust to small noise.</p>
+    <p><strong>Condition number:</strong> \(\kappa = |\lambda_{\max}|/|\lambda_{\min}|\). Large condition number = eigenvalues are sensitive to perturbation.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="random-matrix">
+  <h4>4.6 Random Matrix Theory <span class="importance optional">Optional</span></h4>
+  <div class="what">
+    <p>Studies eigenvalue distributions of random matrices. Key results:</p>
+    <ul>
+      <li><strong>Marchenko-Pastur Law:</strong> Eigenvalue distribution of sample covariance matrices when \(n, p \to \infty\). Used to separate "real" eigenvalues from noise in PCA.</li>
+      <li><strong>Tracy-Widom Distribution:</strong> Distribution of the largest eigenvalue of random matrices.</li>
+      <li><strong>Wigner's Semicircle Law:</strong> Eigenvalue distribution of symmetric random matrices.</li>
+    </ul>
+    <p>Applications: Finance (Markowitz portfolio theory with noisy data), genomics, wireless communications.</p>
+  </div>
+</div>
+
+<div class="topic-card" id="tensors">
+  <h4>4.7 Tensor Decompositions <span class="importance optional">Optional</span></h4>
+  <div class="what">
+    <p>Tensors generalize matrices to higher dimensions (3D arrays and beyond). Tensor eigenvalues/decompositions are an active research area.</p>
+    <ul>
+      <li><strong>CP Decomposition:</strong> Generalizes eigendecomposition to tensors</li>
+      <li><strong>Tucker Decomposition:</strong> Higher-order SVD</li>
+    </ul>
+    <p>Applications: Deep learning (weight tensors), signal processing, chemometrics, brain imaging (fMRI).</p>
+  </div>
+</div>
+
+</div> <!-- end phase-adv -->
+
+
+<!-- ================================================================== -->
+<!-- PHASE 5 — TOOLS & CO-REQUISITES                                   -->
+<!-- ================================================================== -->
+
+<div class="phase phase-tool">
+<span class="phase-label label-tool">Phase 5 — Tools &amp; Co-Requisites</span>
+<h2 style="margin-top:10px; border:none;">Supporting Knowledge &amp; Practical Skills</h2>
+
+<div class="topic-card" id="stats-prereq">
+  <h4>5.1 Statistics Prerequisites (for PCA) <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <p>You need these statistics concepts to understand PCA and covariance-based eigenvalue applications:</p>
+    <ul>
+      <li><strong>Mean:</strong> \(\bar{x} = \frac{1}{n}\sum x_i\)</li>
+      <li><strong>Variance:</strong> \(\sigma^2 = \frac{1}{n-1}\sum(x_i - \bar{x})^2\) — measures spread of one variable</li>
+      <li><strong>Standard Deviation:</strong> \(\sigma = \sqrt{\text{variance}}\)</li>
+      <li><strong>Covariance:</strong> \(\text{cov}(X,Y) = \frac{1}{n-1}\sum(x_i - \bar{x})(y_i - \bar{y})\) — measures how two variables move together</li>
+      <li><strong>Correlation:</strong> \(r = \text{cov}(X,Y) / (\sigma_X \sigma_Y)\) — standardized covariance, between -1 and 1</li>
+      <li><strong>Covariance Matrix:</strong> \(\mathbf{\Sigma}_{ij} = \text{cov}(X_i, X_j)\) — symmetric, positive semi-definite</li>
+      <li><strong>Standardization (z-scores):</strong> \(z = (x - \mu)/\sigma\) — needed before PCA when features have different scales</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic-card" id="calculus-prereq">
+  <h4>5.2 Calculus Prerequisites (for Differential Equations &amp; Optimization) <span class="importance important">Important</span></h4>
+  <div class="what">
+    <ul>
+      <li><strong>Derivatives:</strong> Basic differentiation rules</li>
+      <li><strong>Exponential function:</strong> \(e^x\), \(\frac{d}{dt}e^{at} = ae^{at}\) — appears in solutions of \(\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}\)</li>
+      <li><strong>Partial derivatives:</strong> For multivariable functions, needed for gradients and Hessians</li>
+      <li><strong>Gradient:</strong> \(\nabla f = \begin{pmatrix}\partial f/\partial x_1 \\ \vdots \\ \partial f/\partial x_n\end{pmatrix}\)</li>
+      <li><strong>Hessian Matrix:</strong> \(\mathbf{H}_{ij} = \frac{\partial^2 f}{\partial x_i \partial x_j}\) — its eigenvalues determine convexity</li>
+      <li><strong>Taylor expansion:</strong> Connects Hessian to quadratic forms</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic-card" id="probability-prereq">
+  <h4>5.3 Probability Prerequisites (for Markov Chains &amp; Statistics) <span class="importance important">Important</span></h4>
+  <div class="what">
+    <ul>
+      <li><strong>Probability basics:</strong> Events, conditional probability, Bayes' theorem</li>
+      <li><strong>Random variables:</strong> Expected value \(E[X]\), variance \(\text{Var}(X)\)</li>
+      <li><strong>Joint distributions:</strong> How multiple variables relate — connects to covariance</li>
+      <li><strong>Transition probabilities:</strong> \(P(\text{state } j \to \text{state } i)\) — the entries of Markov transition matrices</li>
+      <li><strong>Normal distribution:</strong> PCA works best when data is approximately Gaussian. The covariance matrix fully characterizes a multivariate normal.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="topic-card" id="python-tools">
+  <h4>5.4 Python / NumPy / scikit-learn <span class="importance critical">Critical</span></h4>
+  <div class="what">
+    <p>In practice, nobody hand-computes eigenvalues for matrices larger than 3×3. You need to know:</p>
+    <ul>
+      <li><strong>NumPy:</strong> <code>np.linalg.eig(A)</code>, <code>np.linalg.eigh(A)</code> (symmetric), <code>np.linalg.svd(A)</code></li>
+      <li><strong>SciPy:</strong> <code>scipy.linalg.eig(A)</code>, <code>scipy.sparse.linalg.eigs(A, k=10)</code> (for large sparse matrices — find top \(k\) eigenvalues)</li>
+      <li><strong>scikit-learn:</strong> <code>sklearn.decomposition.PCA</code> — the high-level PCA interface that handles everything</li>
+      <li><strong>Pandas:</strong> Data manipulation before feeding into PCA</li>
+      <li><strong>Matplotlib:</strong> Visualizing eigenvectors, scree plots, PCA projections</li>
+    </ul>
+  </div>
+</div>
+
+</div> <!-- end phase-tool -->
+
+
+<!-- ================================================================== -->
+<!-- STUDY PLAN                                                        -->
+<!-- ================================================================== -->
+
+<h2 id="study-plan">5.5 Recommended Study Plan &amp; Timeline</h2>
+
+<table class="comparison-table">
+  <tr>
+    <th>Week</th>
+    <th>Phase</th>
+    <th>Topics</th>
+    <th>Practice</th>
+  </tr>
+  <tr>
+    <td><strong>1–2</strong></td>
+    <td style="color:#e53e3e;">Prerequisites</td>
+    <td>Vectors, matrices, matrix multiplication, determinants</td>
+    <td>Compute 10+ determinants (2×2 and 3×3). Multiply matrices by hand.</td>
+  </tr>
+  <tr>
+    <td><strong>3</strong></td>
+    <td style="color:#e53e3e;">Prerequisites</td>
+    <td>Gaussian elimination, linear independence, rank, null space</td>
+    <td>Row-reduce 5+ matrices. Find null spaces.</td>
+  </tr>
+  <tr>
+    <td><strong>4–5</strong></td>
+    <td style="color:#3182ce;">Core Eigen</td>
+    <td>Eigenvalue definition, characteristic equation, finding eigenvectors</td>
+    <td>Solve 15+ eigenvalue problems by hand (2×2 and 3×3).</td>
+  </tr>
+  <tr>
+    <td><strong>6</strong></td>
+    <td style="color:#3182ce;">Core Eigen</td>
+    <td>Diagonalization, symmetric matrices, spectral theorem</td>
+    <td>Diagonalize 5+ matrices. Verify \(\mathbf{A} = \mathbf{P}\mathbf{D}\mathbf{P}^{-1}\).</td>
+  </tr>
+  <tr>
+    <td><strong>7</strong></td>
+    <td style="color:#38a169;">Applications</td>
+    <td>PCA: covariance, variance, projection</td>
+    <td>Do PCA by hand on 2D data. Then use scikit-learn on a real dataset.</td>
+  </tr>
+  <tr>
+    <td><strong>8</strong></td>
+    <td style="color:#38a169;">Applications</td>
+    <td>SVD, Markov chains, differential equations basics</td>
+    <td>Find steady state of a Markov chain. Compress an image with SVD in Python.</td>
+  </tr>
+  <tr>
+    <td><strong>9–10</strong></td>
+    <td style="color:#38a169;">Applications</td>
+    <td>Spectral clustering, quadratic forms, optimization</td>
+    <td>Implement spectral clustering on a toy dataset. Analyze Hessian eigenvalues.</td>
+  </tr>
+  <tr>
+    <td><strong>11–12</strong></td>
+    <td style="color:#805ad5;">Advanced</td>
+    <td>Numerical methods, Jordan form, perturbation theory</td>
+    <td>Implement the power method from scratch. Read a research paper.</td>
+  </tr>
+</table>
+
+<div class="tip-box">
+  <div class="label">Professor's Advice</div>
+  <p><strong>Don't skip Phase 1.</strong> I've seen many students struggle with eigenvalues not because the concept is hard, but because they're shaky on matrix multiplication, determinants, or row reduction. Spend the time on prerequisites — it pays off enormously.</p>
+  <p style="margin-top:8px;"><strong>Watch 3Blue1Brown FIRST.</strong> Before doing any computation, watch the "Essence of Linear Algebra" series. The visual intuition will make everything click 10× faster.</p>
+  <p style="margin-top:8px;"><strong>Do problems by hand AND by code.</strong> Hand computation builds understanding. Code handles real-world scale. You need both.</p>
+</div>
+
+
+<!-- ================================================================== -->
+<!-- SELF-ASSESSMENT CHECKLIST                                          -->
+<!-- ================================================================== -->
+
+<h2>Self-Assessment Checklist</h2>
+<p>Can you confidently answer "yes" to each of these? If not, revisit that topic.</p>
+
+<h3 style="color:#e53e3e;">Phase 1 — Prerequisites</h3>
+<ul class="checklist">
+  <li>Can you multiply a 3×3 matrix by a 3×1 vector correctly?</li>
+  <li>Can you compute the determinant of a 3×3 matrix?</li>
+  <li>Can you row-reduce a matrix to RREF?</li>
+  <li>Can you determine if a set of vectors is linearly independent?</li>
+  <li>Can you find the null space of a matrix?</li>
+  <li>Do you understand what "rank" means geometrically?</li>
+</ul>
+
+<h3 style="color:#3182ce;">Phase 2 — Core</h3>
+<ul class="checklist">
+  <li>Can you set up and solve \(\det(\mathbf{A} - \lambda\mathbf{I}) = 0\)?</li>
+  <li>Can you find all eigenvectors for each eigenvalue?</li>
+  <li>Can you verify that \(\mathbf{A}\mathbf{v} = \lambda\mathbf{v}\)?</li>
+  <li>Can you diagonalize a matrix (or determine it's not diagonalizable)?</li>
+  <li>Can you state the Spectral Theorem and explain why it matters for PCA?</li>
+  <li>Can you explain what "positive definite" means in terms of eigenvalues?</li>
+</ul>
+
+<h3 style="color:#38a169;">Phase 3 — Applications</h3>
+<ul class="checklist">
+  <li>Can you perform PCA by hand on a 2D dataset?</li>
+  <li>Can you explain what SVD computes and how it relates to eigendecomposition?</li>
+  <li>Can you find the steady-state of a Markov chain?</li>
+  <li>Can you determine if a dynamical system is stable from its eigenvalues?</li>
+  <li>Can you use np.linalg.eig() and sklearn.decomposition.PCA in Python?</li>
+  <li>Can you interpret a scree plot and choose the right number of components?</li>
+</ul>
+
+<br>
+
+<div class="success-box">
+  <div class="label">The Complete Picture</div>
+  <p>Eigenvalues &amp; eigenvectors sit at the intersection of <strong>linear algebra</strong>, <strong>calculus</strong>, <strong>statistics</strong>, and <strong>probability</strong>. To truly master them, you need a solid foundation in all four. But don't be overwhelmed — start with Phase 1, build gradually, and the connections will emerge naturally. Every new concept you learn will make the eigenvalue story richer and more powerful.</p>
+</div>
+
+<br><hr style="margin-top: 40px; border: 1px solid var(--border);">
+<p style="text-align:center; color:var(--gray); margin-top:20px; font-style:italic;">
+  "In mathematics, you don't understand things. You just get used to them." — John von Neumann
+</p>
+<p style="text-align:center; color:var(--gray); font-size: 0.85em; margin-top:8px;">
+  Complete Learning Roadmap for Eigenvalues &amp; Eigenvectors in Data Science &bull; March 2026
+</p>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>

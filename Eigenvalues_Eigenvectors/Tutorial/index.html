@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalues &amp; Eigenvectors — The Ultimate Data Science Tutorial</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  :root {
+    --primary: #1a365d;
+    --accent: #2b6cb0;
+    --light-bg: #ebf4ff;
+    --success: #276749;
+    --success-bg: #f0fff4;
+    --warning: #975a16;
+    --warning-bg: #fffff0;
+    --danger: #9b2c2c;
+    --danger-bg: #fff5f5;
+    --purple: #553c9a;
+    --purple-bg: #faf5ff;
+    --border: #bee3f8;
+    --text: #2d3748;
+    --gray: #718096;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    color: var(--text);
+    line-height: 1.8;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    background: #fdfdff;
+  }
+  h1 {
+    font-size: 2.2em;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 5px;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 15px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 40px;
+    font-size: 1.05em;
+  }
+  h2 {
+    font-size: 1.5em;
+    color: var(--primary);
+    margin-top: 50px;
+    margin-bottom: 15px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--border);
+  }
+  h3 {
+    font-size: 1.2em;
+    color: var(--accent);
+    margin-top: 28px;
+    margin-bottom: 10px;
+  }
+  p { margin-bottom: 14px; }
+  ul, ol { margin-bottom: 14px; padding-left: 24px; }
+  li { margin-bottom: 6px; }
+
+  .definition-box {
+    background: var(--light-bg);
+    border-left: 5px solid var(--accent);
+    padding: 20px 25px;
+    margin: 20px 0;
+    border-radius: 0 8px 8px 0;
+  }
+  .definition-box .label {
+    font-weight: bold; color: var(--accent);
+    font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .success-box {
+    background: var(--success-bg);
+    border-left: 5px solid var(--success);
+    padding: 18px 25px; margin: 20px 0; border-radius: 0 8px 8px 0;
+  }
+  .success-box .label {
+    font-weight: bold; color: var(--success);
+    font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .tip-box {
+    background: var(--warning-bg);
+    border-left: 5px solid var(--warning);
+    padding: 18px 25px; margin: 20px 0; border-radius: 0 8px 8px 0;
+  }
+  .tip-box .label {
+    font-weight: bold; color: var(--warning);
+    font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .danger-box {
+    background: var(--danger-bg);
+    border-left: 5px solid var(--danger);
+    padding: 18px 25px; margin: 20px 0; border-radius: 0 8px 8px 0;
+  }
+  .danger-box .label {
+    font-weight: bold; color: var(--danger);
+    font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+  .purple-box {
+    background: var(--purple-bg);
+    border-left: 5px solid var(--purple);
+    padding: 18px 25px; margin: 20px 0; border-radius: 0 8px 8px 0;
+  }
+  .purple-box .label {
+    font-weight: bold; color: var(--purple);
+    font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px;
+  }
+
+  .step-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 22px 28px;
+    margin: 18px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  }
+  .step-card h4 {
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-size: 1.1em;
+  }
+
+  .math-display {
+    text-align: center;
+    margin: 18px 0;
+    font-size: 1.15em;
+    overflow-x: auto;
+  }
+
+  .recipe-list {
+    list-style: none; counter-reset: recipe; padding: 0;
+  }
+  .recipe-list li {
+    counter-increment: recipe;
+    padding: 10px 0 10px 50px;
+    position: relative;
+    border-bottom: 1px solid #edf2f7;
+  }
+  .recipe-list li:last-child { border-bottom: none; }
+  .recipe-list li::before {
+    content: counter(recipe);
+    position: absolute; left: 0; top: 8px;
+    background: var(--accent); color: #fff;
+    width: 32px; height: 32px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 0.9em;
+  }
+
+  .app-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+  .app-card {
+    background: var(--light-bg);
+    padding: 14px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+  .app-card strong { color: var(--accent); }
+
+  .app-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 18px 0;
+  }
+
+  .properties-list {
+    list-style: none; padding: 0;
+  }
+  .properties-list li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    border-bottom: 1px solid #edf2f7;
+  }
+  .properties-list li:last-child { border-bottom: none; }
+  .properties-list li::before {
+    content: "▸"; position: absolute; left: 5px; color: var(--accent); font-weight: bold;
+  }
+
+  .toc {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px 30px;
+    margin-bottom: 35px;
+  }
+  .toc h3 { color: var(--primary); margin-top: 0; margin-bottom: 12px; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin-bottom: 4px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .toc .section-group { font-weight: bold; color: var(--primary); margin-top: 10px; margin-bottom: 4px; font-size: 0.95em;}
+
+  .real-world-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 18px 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .real-world-card h4 {
+    color: var(--primary);
+    font-size: 1.15em;
+    margin-bottom: 6px;
+  }
+  .real-world-card .field-tag {
+    display: inline-block;
+    background: var(--light-bg);
+    color: var(--accent);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: 0.95em;
+  }
+  .comparison-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .comparison-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .comparison-table tr:nth-child(even) td {
+    background: #f7fafc;
+  }
+
+  .part-divider {
+    text-align: center;
+    margin: 60px 0 10px 0;
+    font-size: 0.9em;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-weight: bold;
+  }
+  .part-divider::before, .part-divider::after {
+    content: "———";
+    margin: 0 12px;
+    color: var(--border);
+  }
+
+  details { margin-top: 8px; }
+  details summary {
+    cursor: pointer;
+    color: var(--accent);
+    font-weight: bold;
+    padding: 4px 0;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 20px 15px; }
+    h1 { font-size: 1.6em; }
+    .app-grid, .app-grid-3 { grid-template-columns: 1fr; }
+    .comparison-table { font-size: 0.85em; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Eigenvalues &amp; Eigenvectors</h1>
+<p class="subtitle">The Ultimate Data Science Tutorial — Deep Theory, Real-World Applications &amp; Step-by-Step Solutions</p>
+
+<!-- ============== TABLE OF CONTENTS ============== -->
+<div class="toc">
+  <h3>Table of Contents</h3>
+
+  <div class="section-group">Part I — Foundation &amp; Intuition</div>
+  <ol>
+    <li><a href="#intuition">The Big Idea (Intuition)</a></li>
+    <li><a href="#definition">Formal Definition</a></li>
+    <li><a href="#geometric">Geometric Interpretation</a></li>
+    <li><a href="#types">Types of Eigenvalues &amp; What They Mean</a></li>
+  </ol>
+
+  <div class="section-group">Part II — Why, When &amp; What Problems</div>
+  <ol start="5">
+    <li><a href="#why-use">WHY Use Eigenvalues &amp; Eigenvectors?</a></li>
+    <li><a href="#when-use">WHEN Do We Use Them?</a></li>
+    <li><a href="#real-world">Real-World Problems (20+ Applications)</a></li>
+  </ol>
+
+  <div class="section-group">Part III — How to Compute</div>
+  <ol start="8">
+    <li><a href="#how-eigenvalues">How to Find Eigenvalues — Step by Step</a></li>
+    <li><a href="#how-eigenvectors">How to Find Eigenvectors — Step by Step</a></li>
+  </ol>
+
+  <div class="section-group">Part IV — Worked Examples &amp; Solutions</div>
+  <ol start="10">
+    <li><a href="#example1">Worked Example 1 — 2×2 Matrix</a></li>
+    <li><a href="#example2">Worked Example 2 — 3×3 Matrix</a></li>
+    <li><a href="#example-pca">Worked Example 3 — PCA Application</a></li>
+    <li><a href="#example-markov">Worked Example 4 — Markov Chain Steady State</a></li>
+    <li><a href="#example-diffeq">Worked Example 5 — Differential Equations</a></li>
+  </ol>
+
+  <div class="section-group">Part V — Deep Theory &amp; Related Concepts</div>
+  <ol start="15">
+    <li><a href="#eigendecomp">Eigendecomposition (Diagonalization)</a></li>
+    <li><a href="#svd">Singular Value Decomposition (SVD) vs Eigen</a></li>
+    <li><a href="#spectral">The Spectral Theorem</a></li>
+    <li><a href="#related">Related Concepts Map</a></li>
+    <li><a href="#properties">All Key Properties &amp; Theorems</a></li>
+  </ol>
+
+  <div class="section-group">Part VI — Practice &amp; Reference</div>
+  <ol start="20">
+    <li><a href="#practice">Practice Problems (with Solutions)</a></li>
+    <li><a href="#common-mistakes">Common Mistakes to Avoid</a></li>
+    <li><a href="#recipe">Quick Reference Recipe</a></li>
+    <li><a href="#python">Python / NumPy Cheat Sheet</a></li>
+  </ol>
+</div>
+
+
+<!-- ================================================================== -->
+<!--  PART I — FOUNDATION & INTUITION                                   -->
+<!-- ================================================================== -->
+<div class="part-divider">Part I — Foundation &amp; Intuition</div>
+
+<h2 id="intuition">1. The Big Idea (Intuition)</h2>
+
+<p>Imagine you have a rubber sheet with a grid drawn on it. You apply a transformation — stretch it, shear it, rotate it. Most arrows drawn on the sheet change direction. But some special arrows only get <strong>longer or shorter</strong> along their original line. They refuse to rotate.</p>
+
+<p>Those stubborn arrows are <strong>eigenvectors</strong>. The factor by which they stretch (or shrink) is the <strong>eigenvalue</strong>.</p>
+
+<div class="definition-box">
+  <div class="label">Analogy for Real Life</div>
+  <p>Think of an earthquake shaking a building. The building vibrates in certain <strong>natural modes</strong> — some floors sway left-right, others twist. Each mode is an <em>eigenvector</em> (the shape of vibration) and the frequency of that mode corresponds to an <em>eigenvalue</em>. The building "wants" to vibrate in these special directions.</p>
+</div>
+
+<p>The word <strong>"eigen"</strong> comes from German meaning <em>"own"</em> or <em>"characteristic."</em> So eigenvectors are the <em>characteristic directions</em> of a transformation — the directions that belong to that matrix.</p>
+
+
+<!-- ============================================== -->
+<h2 id="definition">2. Formal Definition</h2>
+
+<p>Given a square matrix \(\mathbf{A}\) of size \(n \times n\), a scalar \(\lambda\) and a <strong>non-zero</strong> vector \(\mathbf{v}\) satisfy:</p>
+
+<div class="math-display">
+  $$\boxed{\mathbf{A}\mathbf{v} = \lambda\,\mathbf{v}}$$
+</div>
+
+<p>where:</p>
+<ul>
+  <li>\(\mathbf{v}\) is the <strong>eigenvector</strong> — must be non-zero (\(\mathbf{v} \neq \mathbf{0}\))</li>
+  <li>\(\lambda\) (lambda) is the <strong>eigenvalue</strong> — the scaling factor (can be positive, negative, zero, or complex)</li>
+  <li>\(\mathbf{A}\) is the <strong>transformation matrix</strong></li>
+</ul>
+
+<div class="tip-box">
+  <div class="label">Plain English Translation</div>
+  "Multiplying matrix \(\mathbf{A}\) by vector \(\mathbf{v}\) gives the same result as multiplying \(\mathbf{v}\) by the number \(\lambda\). The matrix doesn't change the direction of \(\mathbf{v}\) — it only scales it."
+</div>
+
+<div class="definition-box">
+  <div class="label">Important Note</div>
+  <p>If \(\mathbf{v}\) is an eigenvector, then any scalar multiple \(c\mathbf{v}\) (where \(c \neq 0\)) is also an eigenvector with the <em>same</em> eigenvalue. That's why we often normalize eigenvectors to have length 1, or just pick a convenient representative.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="geometric">3. Geometric Interpretation</h2>
+
+<p>Understanding what different eigenvalues <em>look like</em> geometrically is crucial for intuition:</p>
+
+<table class="comparison-table">
+  <tr>
+    <th>Eigenvalue \(\lambda\)</th>
+    <th>What Happens to \(\mathbf{v}\)</th>
+    <th>Visual</th>
+  </tr>
+  <tr>
+    <td>\(\lambda > 1\)</td>
+    <td>Stretched (gets longer)</td>
+    <td>→ ———→</td>
+  </tr>
+  <tr>
+    <td>\(\lambda = 1\)</td>
+    <td>Unchanged (fixed direction AND length)</td>
+    <td>→ →</td>
+  </tr>
+  <tr>
+    <td>\(0 < \lambda < 1\)</td>
+    <td>Shrunk (gets shorter)</td>
+    <td>———→  →</td>
+  </tr>
+  <tr>
+    <td>\(\lambda = 0\)</td>
+    <td>Collapsed to zero (projected out)</td>
+    <td>→  ·</td>
+  </tr>
+  <tr>
+    <td>\(\lambda < 0\)</td>
+    <td>Flipped (reversed direction) and scaled</td>
+    <td>→  ←</td>
+  </tr>
+  <tr>
+    <td>\(\lambda = a + bi\) (complex)</td>
+    <td>Rotation + scaling (spiral)</td>
+    <td>→  ↻</td>
+  </tr>
+</table>
+
+<div class="purple-box">
+  <div class="label">Key Geometric Insight</div>
+  <p>A 2×2 matrix has (at most) 2 eigenvectors. Think of them as the <strong>two axes</strong> along which the transformation acts purely as stretching. Every other vector is a mix of these two directions and will appear to rotate because its two components stretch by different amounts.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="types">4. Types of Eigenvalues &amp; What They Mean</h2>
+
+<h3>4.1 Real vs Complex Eigenvalues</h3>
+<table class="comparison-table">
+  <tr>
+    <th>Type</th>
+    <th>Meaning</th>
+    <th>Where You See It</th>
+  </tr>
+  <tr>
+    <td><strong>Real, distinct</strong></td>
+    <td>Clear, separate scaling directions</td>
+    <td>PCA, covariance matrices</td>
+  </tr>
+  <tr>
+    <td><strong>Real, repeated</strong></td>
+    <td>Uniform scaling in a subspace</td>
+    <td>Scalar multiples of identity</td>
+  </tr>
+  <tr>
+    <td><strong>Complex conjugate pairs</strong></td>
+    <td>Rotation + spiral behavior</td>
+    <td>Oscillating systems, control theory</td>
+  </tr>
+  <tr>
+    <td><strong>Pure imaginary</strong></td>
+    <td>Pure rotation, no growth/decay</td>
+    <td>Undamped oscillations</td>
+  </tr>
+</table>
+
+<h3>4.2 Special Eigenvalue Cases</h3>
+
+<div class="step-card">
+  <h4>\(\lambda = 0\) — Singular Matrix</h4>
+  <p>If any eigenvalue is zero, the matrix is <strong>singular (non-invertible)</strong>. The eigenvector for \(\lambda=0\) lies in the <strong>null space</strong> of \(\mathbf{A}\). This means \(\mathbf{A}\) collapses some dimension to zero — information is lost.</p>
+  <div class="math-display">$$\mathbf{A}\mathbf{v} = 0 \cdot \mathbf{v} = \mathbf{0}$$</div>
+</div>
+
+<div class="step-card">
+  <h4>\(\lambda = 1\) — Fixed Points</h4>
+  <p>Vectors with eigenvalue 1 are <strong>unchanged</strong> by the transformation. In Markov chains, the steady-state vector has \(\lambda = 1\). In projections, the subspace being projected onto has \(\lambda = 1\).</p>
+</div>
+
+<div class="step-card">
+  <h4>\(|\lambda| > 1\) vs \(|\lambda| < 1\) — Stability</h4>
+  <p>In dynamical systems: eigenvalues with \(|\lambda| > 1\) cause <strong>exponential growth</strong> (unstable), while \(|\lambda| < 1\) cause <strong>exponential decay</strong> (stable). This is the foundation of <strong>stability analysis</strong>.</p>
+</div>
+
+<h3>4.3 Algebraic vs Geometric Multiplicity</h3>
+<div class="definition-box">
+  <div class="label">Definition</div>
+  <p><strong>Algebraic multiplicity</strong> = how many times \(\lambda\) appears as a root of the characteristic polynomial.</p>
+  <p><strong>Geometric multiplicity</strong> = number of linearly independent eigenvectors for that \(\lambda\) = dimension of eigenspace = \(\dim\ker(\mathbf{A} - \lambda\mathbf{I})\).</p>
+  <p style="margin-bottom:0;">Always: \(1 \leq \text{geometric mult.} \leq \text{algebraic mult.}\)</p>
+</div>
+
+
+<!-- ================================================================== -->
+<!--  PART II — WHY, WHEN & WHAT PROBLEMS                              -->
+<!-- ================================================================== -->
+<div class="part-divider">Part II — Why, When &amp; What Problems</div>
+
+<h2 id="why-use">5. WHY Use Eigenvalues &amp; Eigenvectors?</h2>
+
+<p>This is perhaps the most important section. Eigenvalues and eigenvectors are not just an abstract math concept — they solve fundamental problems that appear across every scientific and engineering discipline.</p>
+
+<h3>5.1 They Reveal Hidden Structure</h3>
+<div class="step-card">
+  <p>A matrix can represent a complicated transformation — shearing, stretching, rotating all at once. Eigenvalues and eigenvectors <strong>decompose this mess</strong> into simple, independent stretching motions along specific axes. It's like taking a complex sound wave and decomposing it into individual pure frequencies (Fourier transform is deeply connected to eigenvalues!).</p>
+  <div class="math-display">$$\text{Complex transformation} \xrightarrow{\text{eigen-analysis}} \text{Simple scalings along independent directions}$$</div>
+</div>
+
+<h3>5.2 They Enable Dimensionality Reduction</h3>
+<div class="step-card">
+  <p>In data science, you often have hundreds or thousands of features. Eigenvalues tell you <strong>which directions matter most</strong>. If 3 eigenvalues are huge and 997 are tiny, your data effectively lives in a 3D subspace. PCA uses exactly this idea to reduce dimensions while preserving maximum information.</p>
+  <div class="math-display">$$\text{Variance explained by component } i = \frac{\lambda_i}{\sum_j \lambda_j} \times 100\%$$</div>
+</div>
+
+<h3>5.3 They Simplify Matrix Powers &amp; Exponentials</h3>
+<div class="step-card">
+  <p>Computing \(\mathbf{A}^{100}\) directly requires 99 matrix multiplications. But if you know the eigendecomposition \(\mathbf{A} = \mathbf{P}\mathbf{D}\mathbf{P}^{-1}\), then:</p>
+  <div class="math-display">$$\mathbf{A}^{100} = \mathbf{P}\mathbf{D}^{100}\mathbf{P}^{-1}$$</div>
+  <p>And \(\mathbf{D}^{100}\) is trivial — just raise each diagonal eigenvalue to the 100th power. This is how we solve Markov chains, recurrence relations, and differential equations efficiently.</p>
+</div>
+
+<h3>5.4 They Determine System Stability</h3>
+<div class="step-card">
+  <p>In engineering and physics, the eigenvalues of a system matrix tell you whether the system is <strong>stable</strong>, <strong>unstable</strong>, or <strong>oscillatory</strong>:</p>
+  <ul>
+    <li>All eigenvalues have negative real parts → <strong>stable</strong> (system returns to equilibrium)</li>
+    <li>Any eigenvalue has positive real part → <strong>unstable</strong> (system explodes)</li>
+    <li>Purely imaginary eigenvalues → <strong>oscillatory</strong> (system vibrates forever)</li>
+  </ul>
+  <p>This is the foundation of <strong>control theory</strong> — designing systems (autopilot, robotics, etc.) that behave reliably.</p>
+</div>
+
+<h3>5.5 They Solve Differential Equations</h3>
+<div class="step-card">
+  <p>Systems of linear differential equations \(\frac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x}\) have solutions of the form:</p>
+  <div class="math-display">$$\mathbf{x}(t) = c_1 e^{\lambda_1 t}\mathbf{v}_1 + c_2 e^{\lambda_2 t}\mathbf{v}_2 + \cdots$$</div>
+  <p>Each eigenvector \(\mathbf{v}_i\) is an independent mode of behavior, and each eigenvalue \(\lambda_i\) determines whether that mode grows, decays, or oscillates.</p>
+</div>
+
+<h3>5.6 They Power Ranking Algorithms</h3>
+<div class="step-card">
+  <p>Google's PageRank models the web as a huge matrix where entry \((i,j)\) represents the probability of clicking from page \(j\) to page \(i\). The dominant eigenvector (eigenvalue = 1) of this matrix gives the <strong>importance ranking</strong> of every web page. This eigenvector is the steady-state of a random web surfer.</p>
+</div>
+
+<div class="success-box">
+  <div class="label">Summary — Why Eigenvalues Matter</div>
+  <p>They let you: (1) understand the geometry of transformations, (2) compress data, (3) compute matrix powers efficiently, (4) determine if systems are stable, (5) solve differential equations, and (6) rank things. Almost every area of applied math reduces to an eigenvalue problem at some point.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="when-use">6. WHEN Do We Use Them?</h2>
+
+<p>Here's a practical decision guide — when should you reach for eigenvalue/eigenvector analysis?</p>
+
+<table class="comparison-table">
+  <tr>
+    <th>Situation</th>
+    <th>Signal to Use Eigen-Analysis</th>
+    <th>Technique</th>
+  </tr>
+  <tr>
+    <td>Too many features in your dataset</td>
+    <td>Need to reduce dimensions</td>
+    <td>PCA (eigenvectors of covariance matrix)</td>
+  </tr>
+  <tr>
+    <td>Understanding correlations in data</td>
+    <td>Covariance matrix is symmetric → guaranteed real eigenvalues</td>
+    <td>Eigendecomposition of \(\mathbf{\Sigma}\)</td>
+  </tr>
+  <tr>
+    <td>Random walker on a graph/network</td>
+    <td>Need steady-state probability</td>
+    <td>Eigenvector with \(\lambda=1\) of transition matrix</td>
+  </tr>
+  <tr>
+    <td>Grouping similar items with graph structure</td>
+    <td>Data has network/graph connections</td>
+    <td>Spectral clustering (eigenvectors of Laplacian)</td>
+  </tr>
+  <tr>
+    <td>Will this system blow up over time?</td>
+    <td>Studying a dynamical system</td>
+    <td>Check eigenvalues of system matrix</td>
+  </tr>
+  <tr>
+    <td>Solving \(\frac{d\mathbf{x}}{dt} = \mathbf{A}\mathbf{x}\)</td>
+    <td>System of linear ODEs</td>
+    <td>General solution via eigenvalues/vectors</td>
+  </tr>
+  <tr>
+    <td>Computing \(\mathbf{A}^n\) for large \(n\)</td>
+    <td>Recurrence relations, Markov chains</td>
+    <td>Diagonalization: \(\mathbf{A}^n = \mathbf{P}\mathbf{D}^n\mathbf{P}^{-1}\)</td>
+  </tr>
+  <tr>
+    <td>Recommending products to users</td>
+    <td>User-item matrix is huge and sparse</td>
+    <td>SVD / low-rank approximation</td>
+  </tr>
+  <tr>
+    <td>Image compression</td>
+    <td>Want to store less data with minimal loss</td>
+    <td>SVD (closely related to eigendecomposition)</td>
+  </tr>
+  <tr>
+    <td>NLP: understanding word relationships</td>
+    <td>Co-occurrence matrix is large</td>
+    <td>SVD for word embeddings (like LSA)</td>
+  </tr>
+  <tr>
+    <td>Vibration / structural analysis</td>
+    <td>Finding natural frequencies</td>
+    <td>Generalized eigenvalue problem</td>
+  </tr>
+  <tr>
+    <td>Quantum mechanics</td>
+    <td>Measuring observable quantities</td>
+    <td>Eigenvalues of Hermitian operators</td>
+  </tr>
+</table>
+
+<div class="tip-box">
+  <div class="label">Rule of Thumb</div>
+  <p>Whenever you see a square matrix that represents relationships, transitions, transformations, or correlations — eigenvalue analysis will likely reveal something important about it. If you're asking "what are the most important directions/modes/patterns?" — you want eigenvectors.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="real-world">7. Real-World Problems Solved by Eigenvalues &amp; Eigenvectors</h2>
+
+<h3>7.1 — Data Science &amp; Machine Learning</h3>
+
+<div class="real-world-card">
+  <h4>Principal Component Analysis (PCA)</h4>
+  <span class="field-tag">Data Science</span> <span class="field-tag">ML</span> <span class="field-tag">Statistics</span>
+  <p><strong>Problem:</strong> You have a dataset with 500 features. Training is slow and there's noise. Which features matter most?</p>
+  <p><strong>How eigen helps:</strong> Compute the covariance matrix \(\mathbf{\Sigma}\) of your data. Its eigenvectors point in the directions of maximum variance (principal components). The eigenvalues tell you how much variance each direction explains. Keep only the top \(k\) eigenvectors to reduce 500 features to, say, 20 — losing almost no information.</p>
+  <div class="math-display">$$\mathbf{\Sigma} = \frac{1}{n-1}\mathbf{X}^T\mathbf{X}, \quad \mathbf{\Sigma}\mathbf{v}_i = \lambda_i\mathbf{v}_i$$</div>
+</div>
+
+<div class="real-world-card">
+  <h4>Recommendation Systems (Netflix, Spotify)</h4>
+  <span class="field-tag">ML</span> <span class="field-tag">Industry</span>
+  <p><strong>Problem:</strong> Millions of users, millions of items, very sparse rating matrix. How to predict what a user will like?</p>
+  <p><strong>How eigen helps:</strong> SVD (built on eigendecomposition) factors the user-item matrix into latent factors. The top eigenvalues/singular values capture the dominant "taste dimensions" — maybe 50 dimensions can represent all the important patterns in millions of ratings.</p>
+  <div class="math-display">$$\mathbf{R} \approx \mathbf{U}_k \mathbf{\Sigma}_k \mathbf{V}_k^T$$</div>
+</div>
+
+<div class="real-world-card">
+  <h4>Spectral Clustering</h4>
+  <span class="field-tag">ML</span> <span class="field-tag">Graph Theory</span>
+  <p><strong>Problem:</strong> You have data where clusters have irregular shapes — k-means fails badly. But you know which points are "similar."</p>
+  <p><strong>How eigen helps:</strong> Build a similarity graph. Compute the Laplacian matrix \(\mathbf{L} = \mathbf{D} - \mathbf{W}\). The smallest eigenvalues (near zero) of \(\mathbf{L}\) reveal cluster structure — the number of zero eigenvalues equals the number of connected components. The corresponding eigenvectors embed your data into a space where k-means works perfectly.</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Natural Language Processing (LSA / LSI)</h4>
+  <span class="field-tag">NLP</span> <span class="field-tag">Information Retrieval</span>
+  <p><strong>Problem:</strong> A term-document matrix is huge and sparse. Words with similar meanings should be grouped together.</p>
+  <p><strong>How eigen helps:</strong> Latent Semantic Analysis uses SVD to find the hidden (latent) semantic structure. The top singular vectors capture topics — grouping synonyms and separating polysemy automatically.</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Face Recognition (Eigenfaces)</h4>
+  <span class="field-tag">Computer Vision</span> <span class="field-tag">ML</span>
+  <p><strong>Problem:</strong> Each face image is a 10,000-pixel vector. How to recognize faces efficiently?</p>
+  <p><strong>How eigen helps:</strong> Apply PCA to a training set of faces. The eigenvectors of the covariance matrix form "eigenfaces" — ghostly base patterns. Any face can be approximated as a weighted sum of ~100 eigenfaces. Recognition becomes comparing 100 weights instead of 10,000 pixels.</p>
+</div>
+
+<h3>7.2 — Physics &amp; Engineering</h3>
+
+<div class="real-world-card">
+  <h4>Structural Engineering — Vibration Analysis</h4>
+  <span class="field-tag">Civil Engineering</span> <span class="field-tag">Mechanics</span>
+  <p><strong>Problem:</strong> Will this bridge resonate with wind? At what frequencies might this building collapse during an earthquake?</p>
+  <p><strong>How eigen helps:</strong> The generalized eigenvalue problem \(\mathbf{K}\mathbf{v} = \omega^2 \mathbf{M}\mathbf{v}\) (stiffness and mass matrices) gives the <strong>natural frequencies</strong> (\(\omega\)) and <strong>mode shapes</strong> (eigenvectors) of the structure. Engineers design so that no natural frequency matches expected vibration sources.</p>
+  <div class="math-display">$$\mathbf{K}\mathbf{v} = \omega^2 \mathbf{M}\mathbf{v}$$</div>
+</div>
+
+<div class="real-world-card">
+  <h4>Quantum Mechanics</h4>
+  <span class="field-tag">Physics</span>
+  <p><strong>Problem:</strong> What energy levels can an electron have in an atom? What states can a quantum system be in?</p>
+  <p><strong>How eigen helps:</strong> Observable quantities (energy, momentum, spin) are represented by Hermitian operators. The eigenvalues are the <strong>possible measurement outcomes</strong>, and the eigenvectors are the corresponding <strong>quantum states</strong>. The famous Schr&ouml;dinger equation is an eigenvalue problem:</p>
+  <div class="math-display">$$\hat{H}\psi = E\psi$$</div>
+  <p>where \(\hat{H}\) is the Hamiltonian operator, \(E\) is the energy eigenvalue, and \(\psi\) is the wave function (eigenvector).</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Control Systems — Autopilot, Robotics</h4>
+  <span class="field-tag">Electrical Engineering</span> <span class="field-tag">Robotics</span>
+  <p><strong>Problem:</strong> Design a controller for a drone so it stays stable in wind.</p>
+  <p><strong>How eigen helps:</strong> Model the drone dynamics as \(\dot{\mathbf{x}} = \mathbf{A}\mathbf{x} + \mathbf{B}\mathbf{u}\). The eigenvalues of \(\mathbf{A}\) (or of the closed-loop matrix \(\mathbf{A}-\mathbf{B}\mathbf{K}\)) determine stability. Engineers place eigenvalues in the left half of the complex plane to ensure the system is stable and responsive.</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Electrical Circuits — Power Systems</h4>
+  <span class="field-tag">Electrical Engineering</span>
+  <p><strong>Problem:</strong> Analyzing oscillation modes in a large power grid to prevent blackouts.</p>
+  <p><strong>How eigen helps:</strong> The state matrix of the power system has eigenvalues that correspond to different oscillation modes. If any eigenvalue crosses into the right half-plane, the grid becomes unstable. Operators monitor eigenvalues in real-time.</p>
+</div>
+
+<h3>7.3 — Google, Social Networks &amp; Graphs</h3>
+
+<div class="real-world-card">
+  <h4>Google PageRank</h4>
+  <span class="field-tag">Web Search</span> <span class="field-tag">Graph Theory</span>
+  <p><strong>Problem:</strong> Rank billions of web pages by importance.</p>
+  <p><strong>How eigen helps:</strong> Model the web as a directed graph. The transition matrix \(\mathbf{M}\) describes a random surfer clicking links. The dominant eigenvector (for \(\lambda = 1\)) gives the long-run probability of being on each page — this IS the PageRank.</p>
+  <div class="math-display">$$\mathbf{M}\mathbf{r} = \mathbf{r} \quad (\text{i.e., } \lambda = 1)$$</div>
+</div>
+
+<div class="real-world-card">
+  <h4>Community Detection in Social Networks</h4>
+  <span class="field-tag">Network Science</span> <span class="field-tag">Social Media</span>
+  <p><strong>Problem:</strong> Find communities (friend groups, interest clusters) in a social network of millions of users.</p>
+  <p><strong>How eigen helps:</strong> The eigenvectors of the modularity matrix reveal community structure. Nodes that share similar eigenvector components belong to the same community. This is how Facebook and Twitter detect user groups at scale.</p>
+</div>
+
+<h3>7.4 — Finance &amp; Economics</h3>
+
+<div class="real-world-card">
+  <h4>Portfolio Optimization &amp; Risk Analysis</h4>
+  <span class="field-tag">Finance</span> <span class="field-tag">Risk Management</span>
+  <p><strong>Problem:</strong> You hold 100 stocks. How correlated are they? What hidden risk factors drive your portfolio?</p>
+  <p><strong>How eigen helps:</strong> Eigen-analysis of the correlation matrix reveals the <strong>principal risk factors</strong>. The largest eigenvalue typically corresponds to the "market factor" (all stocks move together). Smaller eigenvalues reveal sector-specific risks. This is the foundation of <strong>factor models</strong> (like Fama-French).</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Economic Input-Output Models (Leontief)</h4>
+  <span class="field-tag">Economics</span>
+  <p><strong>Problem:</strong> How does a change in one industry's output affect the entire economy?</p>
+  <p><strong>How eigen helps:</strong> Leontief's input-output model uses eigenvalues of the technology matrix to determine if an economy can sustain itself. The dominant eigenvalue (called the Perron-Frobenius eigenvalue) must be less than 1 for the economy to be productive.</p>
+</div>
+
+<h3>7.5 — Biology &amp; Medicine</h3>
+
+<div class="real-world-card">
+  <h4>Population Dynamics (Leslie Matrix)</h4>
+  <span class="field-tag">Ecology</span> <span class="field-tag">Biology</span>
+  <p><strong>Problem:</strong> Will this animal species grow, decline, or stabilize over time?</p>
+  <p><strong>How eigen helps:</strong> The Leslie matrix encodes birth rates and survival rates for each age group. Its dominant eigenvalue \(\lambda_1\) determines long-term behavior: if \(\lambda_1 > 1\), population grows; if \(\lambda_1 < 1\), it declines; if \(\lambda_1 = 1\), it stabilizes. The eigenvector gives the stable age distribution.</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Genomics &amp; Bioinformatics (PCA on Gene Expression)</h4>
+  <span class="field-tag">Bioinformatics</span> <span class="field-tag">Medicine</span>
+  <p><strong>Problem:</strong> Gene expression data has 20,000+ genes. Which genes distinguish cancer subtypes?</p>
+  <p><strong>How eigen helps:</strong> PCA on gene expression matrices reveals the dominant patterns. The first few principal components (eigenvectors) often correspond to biological processes like cell cycle, immune response, or tissue type. This is used for cancer subtype classification and drug response prediction.</p>
+</div>
+
+<div class="real-world-card">
+  <h4>Epidemic Modeling</h4>
+  <span class="field-tag">Epidemiology</span> <span class="field-tag">Public Health</span>
+  <p><strong>Problem:</strong> Will a disease become an epidemic? How fast will it spread?</p>
+  <p><strong>How eigen helps:</strong> The basic reproduction number \(R_0\) is the dominant eigenvalue of the next-generation matrix. If \(R_0 > 1\), the disease spreads; if \(R_0 < 1\), it dies out. This was crucial for COVID-19 modeling.</p>
+</div>
+
+<h3>7.6 — Image Processing &amp; Computer Graphics</h3>
+
+<div class="real-world-card">
+  <h4>Image Compression (SVD)</h4>
+  <span class="field-tag">Computer Science</span> <span class="field-tag">Signal Processing</span>
+  <p><strong>Problem:</strong> A 1000×1000 grayscale image has 1,000,000 pixel values. Store it with much less data.</p>
+  <p><strong>How eigen helps:</strong> SVD decomposes the image matrix into singular values. Keep only the top \(k\) singular values (and corresponding vectors). With \(k=50\), you reduce storage by ~90% with barely noticeable quality loss. Each singular value tells you how much "information" that component adds.</p>
+</div>
+
+<div class="real-world-card">
+  <h4>3D Graphics — Rotation &amp; Deformation</h4>
+  <span class="field-tag">Computer Graphics</span> <span class="field-tag">Animation</span>
+  <p><strong>Problem:</strong> Decompose a complex 3D deformation into rotation + stretching.</p>
+  <p><strong>How eigen helps:</strong> The polar decomposition (which uses eigenvalues) separates any transformation into a pure rotation and a pure stretch. This is essential for physics-based animation, mesh deformation, and motion capture processing.</p>
+</div>
+
+<div class="success-box">
+  <div class="label">The Unifying Theme</div>
+  <p>Every application above reduces to the same core idea: <strong>find the most important directions (eigenvectors) and their importance (eigenvalues)</strong> in a system described by a matrix. The matrix might represent data correlations, network connections, physical forces, transition probabilities, or quantum states — but the math is the same.</p>
+</div>
+
+
+<!-- ================================================================== -->
+<!--  PART III — HOW TO COMPUTE                                        -->
+<!-- ================================================================== -->
+<div class="part-divider">Part III — How to Compute</div>
+
+<h2 id="how-eigenvalues">8. How to Find Eigenvalues — Step by Step</h2>
+
+<p>Starting from \(\mathbf{A}\mathbf{v} = \lambda\,\mathbf{v}\), we derive the method:</p>
+
+<div class="step-card">
+  <h4>The Derivation</h4>
+  <div class="math-display">$$\mathbf{A}\mathbf{v} = \lambda\,\mathbf{v}$$</div>
+  <div class="math-display">$$\mathbf{A}\mathbf{v} - \lambda\,\mathbf{v} = \mathbf{0}$$</div>
+  <div class="math-display">$$\mathbf{A}\mathbf{v} - \lambda\,\mathbf{I}\mathbf{v} = \mathbf{0}$$</div>
+  <div class="math-display">$$(\mathbf{A} - \lambda\,\mathbf{I})\,\mathbf{v} = \mathbf{0}$$</div>
+  <p>For \(\mathbf{v} \neq \mathbf{0}\) to exist, the matrix \((\mathbf{A} - \lambda\mathbf{I})\) must be singular:</p>
+</div>
+
+<div class="definition-box">
+  <div class="label">Characteristic Equation</div>
+  $$\det(\mathbf{A} - \lambda\,\mathbf{I}) = 0$$
+  <p style="margin-top:10px; margin-bottom:0;">This is a polynomial of degree \(n\) in \(\lambda\). Its roots are the eigenvalues. This polynomial is called the <strong>characteristic polynomial</strong>.</p>
+</div>
+
+<div class="tip-box">
+  <div class="label">Shortcut for 2×2 Matrices</div>
+  <p>For \(\mathbf{A} = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\), the characteristic equation is always:</p>
+  $$\lambda^2 - (a+d)\lambda + (ad - bc) = 0$$
+  <p style="margin-bottom:0;">That is: \(\lambda^2 - \text{trace}\cdot\lambda + \det = 0\). You can use the quadratic formula directly!</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="how-eigenvectors">9. How to Find Eigenvectors — Step by Step</h2>
+
+<p>For each eigenvalue \(\lambda_i\), solve:</p>
+
+<div class="math-display">
+  $$(\mathbf{A} - \lambda_i\,\mathbf{I})\,\mathbf{v} = \mathbf{0}$$
+</div>
+
+<p>This is a homogeneous system. Use <strong>Gaussian elimination</strong> (row reduction) on the matrix \((\mathbf{A} - \lambda_i\mathbf{I})\) to find the free variables, then express the solution in terms of those free variables.</p>
+
+<div class="definition-box">
+  <div class="label">The Eigenspace</div>
+  <p>The set of ALL eigenvectors for a given \(\lambda\) (plus the zero vector) forms a subspace called the <strong>eigenspace</strong> \(E_\lambda\). Its dimension equals the geometric multiplicity of \(\lambda\).</p>
+  $$E_\lambda = \ker(\mathbf{A} - \lambda\mathbf{I}) = \{\mathbf{v} : (\mathbf{A} - \lambda\mathbf{I})\mathbf{v} = \mathbf{0}\}$$
+</div>
+
+
+<!-- ================================================================== -->
+<!--  PART IV — WORKED EXAMPLES                                        -->
+<!-- ================================================================== -->
+<div class="part-divider">Part IV — Worked Examples &amp; Solutions</div>
+
+<h2 id="example1">10. Worked Example 1 — 2×2 Matrix</h2>
+
+<p><strong>Problem:</strong> Find the eigenvalues and eigenvectors of:</p>
+<div class="math-display">
+  $$\mathbf{A} = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$$
+</div>
+
+<div class="step-card">
+  <h4>Step 1: Characteristic Equation</h4>
+  <div class="math-display">
+    $$\mathbf{A} - \lambda\mathbf{I} = \begin{pmatrix} 4-\lambda & 1 \\ 2 & 3-\lambda \end{pmatrix}$$
+  </div>
+  <div class="math-display">
+    $$\det(\mathbf{A} - \lambda\mathbf{I}) = (4-\lambda)(3-\lambda) - (1)(2) = \lambda^2 - 7\lambda + 10$$
+  </div>
+</div>
+
+<div class="step-card">
+  <h4>Step 2: Solve</h4>
+  <div class="math-display">
+    $$\lambda^2 - 7\lambda + 10 = 0 \implies (\lambda - 5)(\lambda - 2) = 0$$
+  </div>
+  <div class="success-box" style="margin-top:12px;">
+    <div class="label">Eigenvalues</div>
+    $$\lambda_1 = 5, \qquad \lambda_2 = 2$$
+  </div>
+  <p style="margin-top:12px;"><strong>Quick check:</strong> \(\lambda_1 + \lambda_2 = 7 = 4+3 = \text{trace}(\mathbf{A})\) ✓ and \(\lambda_1 \cdot \lambda_2 = 10 = 4\cdot3 - 1\cdot2 = \det(\mathbf{A})\) ✓</p>
+</div>
+
+<div class="step-card">
+  <h4>Step 3: Eigenvector for \(\lambda_1 = 5\)</h4>
+  <div class="math-display">
+    $$(\mathbf{A} - 5\mathbf{I})\mathbf{v} = \begin{pmatrix} -1 & 1 \\ 2 & -2 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$
+  </div>
+  <p>Row 1: \(-v_1 + v_2 = 0 \implies v_2 = v_1\). Let \(v_1 = 1\):</p>
+  <div class="math-display">$$\mathbf{v}_1 = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$$</div>
+</div>
+
+<div class="step-card">
+  <h4>Step 4: Eigenvector for \(\lambda_2 = 2\)</h4>
+  <div class="math-display">
+    $$(\mathbf{A} - 2\mathbf{I})\mathbf{v} = \begin{pmatrix} 2 & 1 \\ 2 & 1 \end{pmatrix}\begin{pmatrix} v_1 \\ v_2 \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$$
+  </div>
+  <p>Row 1: \(2v_1 + v_2 = 0 \implies v_2 = -2v_1\). Let \(v_1 = 1\):</p>
+  <div class="math-display">$$\mathbf{v}_2 = \begin{pmatrix} 1 \\ -2 \end{pmatrix}$$</div>
+</div>
+
+<div class="step-card">
+  <h4>Step 5: Verify</h4>
+  <div class="math-display">
+    $$\mathbf{A}\mathbf{v}_1 = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ 1 \end{pmatrix} = \begin{pmatrix} 5 \\ 5 \end{pmatrix} = 5\begin{pmatrix} 1 \\ 1 \end{pmatrix} \quad \checkmark$$
+  </div>
+  <div class="math-display">
+    $$\mathbf{A}\mathbf{v}_2 = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\begin{pmatrix} 1 \\ -2 \end{pmatrix} = \begin{pmatrix} 2 \\ -4 \end{pmatrix} = 2\begin{pmatrix} 1 \\ -2 \end{pmatrix} \quad \checkmark$$
+  </div>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="example2">11. Worked Example 2 — 3×3 Matrix</h2>
+
+<p><strong>Problem:</strong> Find the eigenvalues and eigenvectors of:</p>
+<div class="math-display">
+  $$\mathbf{A} = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{pmatrix}$$
+</div>
+
+<div class="step-card">
+  <h4>Step 1: Characteristic Equation</h4>
+  <p>Expanding along the first row:</p>
+  <div class="math-display">
+    $$\det(\mathbf{A} - \lambda\mathbf{I}) = (2-\lambda)\bigl[(3-\lambda)^2 - 1\bigr] = (2-\lambda)(\lambda-4)(\lambda-2)$$
+  </div>
+  <div class="success-box">
+    <div class="label">Eigenvalues</div>
+    $$\lambda_1 = 2 \;\text{(multiplicity 2)}, \qquad \lambda_2 = 4$$
+  </div>
+</div>
+
+<div class="step-card">
+  <h4>Step 2: Eigenvector for \(\lambda = 4\)</h4>
+  <div class="math-display">
+    $$\mathbf{A} - 4\mathbf{I} = \begin{pmatrix} -2 & 0 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & -1 \end{pmatrix} \xrightarrow{\text{RREF}} \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{pmatrix}$$
+  </div>
+  <p>\(v_1 = 0\), \(v_2 = v_3\). Choose \(v_3 = 1\):</p>
+  <div class="math-display">$$\mathbf{v} = \begin{pmatrix} 0 \\ 1 \\ 1 \end{pmatrix}$$</div>
+</div>
+
+<div class="step-card">
+  <h4>Step 3: Eigenvectors for \(\lambda = 2\) (multiplicity 2)</h4>
+  <div class="math-display">
+    $$\mathbf{A} - 2\mathbf{I} = \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{pmatrix} \xrightarrow{\text{RREF}} \begin{pmatrix} 0 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{pmatrix}$$
+  </div>
+  <p>\(v_2 = -v_3\), \(v_1\) is free. Two free variables → two independent eigenvectors:</p>
+  <div class="math-display">
+    $$\mathbf{v}_a = \begin{pmatrix} 1 \\ 0 \\ 0 \end{pmatrix}, \quad \mathbf{v}_b = \begin{pmatrix} 0 \\ -1 \\ 1 \end{pmatrix}$$
+  </div>
+  <p>Geometric multiplicity = 2 = algebraic multiplicity. ✓ (Matrix is diagonalizable!)</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="example-pca">12. Worked Example 3 — PCA Application</h2>
+
+<p><strong>Problem:</strong> You measured height and weight of 100 students. The covariance matrix is:</p>
+<div class="math-display">
+  $$\mathbf{C} = \begin{pmatrix} 4 & 2 \\ 2 & 3 \end{pmatrix}$$
+</div>
+<p>Find the principal components and determine how much you can compress the data.</p>
+
+<div class="step-card">
+  <h4>Step 1: Find Eigenvalues</h4>
+  <div class="math-display">
+    $$\lambda^2 - (4+3)\lambda + (4\cdot3 - 2\cdot2) = 0 \implies \lambda^2 - 7\lambda + 8 = 0$$
+  </div>
+  <div class="math-display">
+    $$\lambda = \frac{7 \pm \sqrt{49-32}}{2} = \frac{7 \pm \sqrt{17}}{2}$$
+  </div>
+  <div class="math-display">$$\lambda_1 \approx 5.56, \qquad \lambda_2 \approx 1.44$$</div>
+</div>
+
+<div class="step-card">
+  <h4>Step 2: Find Eigenvectors</h4>
+  <p>For \(\lambda_1 \approx 5.56\): solving \((\mathbf{C} - 5.56\mathbf{I})\mathbf{v} = \mathbf{0}\):</p>
+  <div class="math-display">
+    $$\begin{pmatrix} -1.56 & 2 \\ 2 & -2.56 \end{pmatrix}\mathbf{v} = \mathbf{0} \implies v_2 = 0.78\,v_1$$
+  </div>
+  <p>Normalized: \(\mathbf{v}_1 \approx \begin{pmatrix} 0.79 \\ 0.62 \end{pmatrix}\) — this points roughly 38° from the height axis.</p>
+
+  <p>For \(\lambda_2 \approx 1.44\): the eigenvector is perpendicular (symmetric matrix!):</p>
+  <p>\(\mathbf{v}_2 \approx \begin{pmatrix} -0.62 \\ 0.79 \end{pmatrix}\)</p>
+</div>
+
+<div class="step-card">
+  <h4>Step 3: Interpretation</h4>
+  <div class="math-display">
+    $$\text{PC1 variance explained} = \frac{5.56}{5.56 + 1.44} = \frac{5.56}{7} = \mathbf{79.4\%}$$
+  </div>
+  <div class="math-display">
+    $$\text{PC2 variance explained} = \frac{1.44}{7} = \mathbf{20.6\%}$$
+  </div>
+  <p><strong>PC1</strong> (eigenvector 1): A combined "body size" factor — when height increases, weight tends to increase proportionally along this direction.</p>
+  <p><strong>PC2</strong> (eigenvector 2): The "body shape" factor — variation perpendicular to the main trend (tall-thin vs short-heavy deviation).</p>
+  <p><strong>Conclusion:</strong> By projecting onto PC1 alone, you capture 79.4% of the variance — reducing 2D data to 1D while losing only 20.6% of information.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="example-markov">13. Worked Example 4 — Markov Chain Steady State</h2>
+
+<p><strong>Problem:</strong> A customer is either Happy (H) or Unhappy (U). Each month: 80% of happy customers stay happy, 20% become unhappy. 60% of unhappy customers become happy, 40% stay unhappy. What's the long-run distribution?</p>
+
+<div class="step-card">
+  <h4>Step 1: Transition Matrix</h4>
+  <div class="math-display">
+    $$\mathbf{P} = \begin{pmatrix} 0.8 & 0.6 \\ 0.2 & 0.4 \end{pmatrix}$$
+  </div>
+  <p>Columns sum to 1 (it's a stochastic matrix). Each column represents "where do people in this state go next?"</p>
+</div>
+
+<div class="step-card">
+  <h4>Step 2: Find Eigenvalues</h4>
+  <div class="math-display">
+    $$\lambda^2 - 1.2\lambda + 0.2 = 0 \implies (\lambda - 1)(\lambda - 0.2) = 0$$
+  </div>
+  <p>\(\lambda_1 = 1\) (guaranteed for stochastic matrices!) and \(\lambda_2 = 0.2\).</p>
+</div>
+
+<div class="step-card">
+  <h4>Step 3: Eigenvector for \(\lambda = 1\) (Steady State!)</h4>
+  <div class="math-display">
+    $$(\mathbf{P} - \mathbf{I})\mathbf{v} = \begin{pmatrix} -0.2 & 0.6 \\ 0.2 & -0.6 \end{pmatrix}\mathbf{v} = \mathbf{0}$$
+  </div>
+  <p>\(-0.2v_1 + 0.6v_2 = 0 \implies v_1 = 3v_2\). Choose \(v_2 = 1\): \(\mathbf{v} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}\)</p>
+  <p>Normalize to sum to 1 (probability): \(\boldsymbol{\pi} = \begin{pmatrix} 3/4 \\ 1/4 \end{pmatrix} = \begin{pmatrix} 0.75 \\ 0.25 \end{pmatrix}\)</p>
+</div>
+
+<div class="success-box">
+  <div class="label">Interpretation</div>
+  <p>In the long run, <strong>75% of customers are happy</strong> and <strong>25% are unhappy</strong>, regardless of the initial distribution. The eigenvalue \(\lambda_2 = 0.2\) tells us the system converges to this steady state — the rate \(0.2^n \to 0\) means convergence is fast.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="example-diffeq">14. Worked Example 5 — Differential Equations</h2>
+
+<p><strong>Problem:</strong> Solve the system of differential equations:</p>
+<div class="math-display">
+  $$\frac{dx}{dt} = 4x + y, \qquad \frac{dy}{dt} = 2x + 3y$$
+</div>
+
+<div class="step-card">
+  <h4>Step 1: Write in Matrix Form</h4>
+  <div class="math-display">
+    $$\frac{d}{dt}\begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}$$
+  </div>
+  <p>This is \(\dot{\mathbf{x}} = \mathbf{A}\mathbf{x}\), the same matrix from Example 1!</p>
+</div>
+
+<div class="step-card">
+  <h4>Step 2: Use Our Eigenvalues &amp; Eigenvectors</h4>
+  <p>From Example 1: \(\lambda_1 = 5, \;\mathbf{v}_1 = \begin{pmatrix}1\\1\end{pmatrix}\) and \(\lambda_2 = 2, \;\mathbf{v}_2 = \begin{pmatrix}1\\-2\end{pmatrix}\)</p>
+</div>
+
+<div class="step-card">
+  <h4>Step 3: General Solution</h4>
+  <div class="math-display">
+    $$\begin{pmatrix} x(t) \\ y(t) \end{pmatrix} = c_1 e^{5t}\begin{pmatrix} 1 \\ 1 \end{pmatrix} + c_2 e^{2t}\begin{pmatrix} 1 \\ -2 \end{pmatrix}$$
+  </div>
+  <p>Written out:</p>
+  <div class="math-display">
+    $$x(t) = c_1 e^{5t} + c_2 e^{2t}$$
+  </div>
+  <div class="math-display">
+    $$y(t) = c_1 e^{5t} - 2c_2 e^{2t}$$
+  </div>
+</div>
+
+<div class="step-card">
+  <h4>Step 4: Physical Interpretation</h4>
+  <p>Both eigenvalues are positive (\(\lambda = 5, 2\)), so this is an <strong>unstable node</strong> — both modes grow exponentially. The \(e^{5t}\) mode dominates for large \(t\), so the solution eventually aligns with eigenvector \(\begin{pmatrix}1\\1\end{pmatrix}\) — both \(x\) and \(y\) grow at equal rates.</p>
+  <p>If the eigenvalues were negative, the system would decay to zero (stable). If one were positive and one negative, we'd get a <strong>saddle point</strong>.</p>
+</div>
+
+
+<!-- ================================================================== -->
+<!--  PART V — DEEP THEORY                                             -->
+<!-- ================================================================== -->
+<div class="part-divider">Part V — Deep Theory &amp; Related Concepts</div>
+
+<h2 id="eigendecomp">15. Eigendecomposition (Diagonalization)</h2>
+
+<p>If an \(n \times n\) matrix \(\mathbf{A}\) has \(n\) linearly independent eigenvectors, we can write:</p>
+
+<div class="definition-box">
+  <div class="label">Eigendecomposition</div>
+  $$\mathbf{A} = \mathbf{P}\mathbf{D}\mathbf{P}^{-1}$$
+  <p style="margin-top:10px;">where \(\mathbf{P}\) has eigenvectors as columns and \(\mathbf{D}\) is diagonal with eigenvalues:</p>
+  $$\mathbf{P} = \begin{pmatrix} | & | & & | \\ \mathbf{v}_1 & \mathbf{v}_2 & \cdots & \mathbf{v}_n \\ | & | & & | \end{pmatrix}, \quad \mathbf{D} = \begin{pmatrix} \lambda_1 & & \\ & \lambda_2 & \\ & & \ddots & \\ & & & \lambda_n \end{pmatrix}$$
+</div>
+
+<h3>Why is this powerful?</h3>
+
+<div class="step-card">
+  <h4>Matrix Powers Become Trivial</h4>
+  <div class="math-display">$$\mathbf{A}^k = \mathbf{P}\mathbf{D}^k\mathbf{P}^{-1} = \mathbf{P}\begin{pmatrix} \lambda_1^k & & \\ & \lambda_2^k & \\ & & \ddots \end{pmatrix}\mathbf{P}^{-1}$$</div>
+  <p>Computing \(\mathbf{A}^{1000}\) reduces to computing \(\lambda_i^{1000}\) — scalar exponentiation!</p>
+</div>
+
+<div class="step-card">
+  <h4>Matrix Exponential (for Differential Equations)</h4>
+  <div class="math-display">$$e^{\mathbf{A}t} = \mathbf{P}\begin{pmatrix} e^{\lambda_1 t} & & \\ & e^{\lambda_2 t} & \\ & & \ddots \end{pmatrix}\mathbf{P}^{-1}$$</div>
+</div>
+
+<div class="danger-box">
+  <div class="label">When Diagonalization Fails</div>
+  <p>Not every matrix can be diagonalized! If the geometric multiplicity is less than the algebraic multiplicity for some eigenvalue, we need the <strong>Jordan Normal Form</strong> instead. However, symmetric matrices are <em>always</em> diagonalizable — and most matrices in data science are symmetric (covariance, correlation, Laplacian).</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="svd">16. SVD vs Eigendecomposition</h2>
+
+<p>SVD (Singular Value Decomposition) and eigendecomposition are closely related but have important differences:</p>
+
+<table class="comparison-table">
+  <tr>
+    <th>Feature</th>
+    <th>Eigendecomposition</th>
+    <th>SVD</th>
+  </tr>
+  <tr>
+    <td><strong>Formula</strong></td>
+    <td>\(\mathbf{A} = \mathbf{P}\mathbf{D}\mathbf{P}^{-1}\)</td>
+    <td>\(\mathbf{A} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^T\)</td>
+  </tr>
+  <tr>
+    <td><strong>Matrix shape</strong></td>
+    <td>Square only (\(n \times n\))</td>
+    <td>Any shape (\(m \times n\))</td>
+  </tr>
+  <tr>
+    <td><strong>Always exists?</strong></td>
+    <td>Not always (need n independent eigenvectors)</td>
+    <td>Always exists for any matrix</td>
+  </tr>
+  <tr>
+    <td><strong>Values</strong></td>
+    <td>Eigenvalues (can be negative, complex)</td>
+    <td>Singular values (always non-negative real)</td>
+  </tr>
+  <tr>
+    <td><strong>Relationship</strong></td>
+    <td>Eigenvalues of \(\mathbf{A}\)</td>
+    <td>Singular values = \(\sqrt{\text{eigenvalues of } \mathbf{A}^T\mathbf{A}}\)</td>
+  </tr>
+  <tr>
+    <td><strong>Key use in DS</strong></td>
+    <td>PCA, Markov chains, spectral methods</td>
+    <td>Recommendation systems, NLP, image compression</td>
+  </tr>
+</table>
+
+<div class="definition-box">
+  <div class="label">Connection</div>
+  <p>For a symmetric matrix \(\mathbf{A}\): eigendecomposition and SVD are the same thing (up to sign). The singular values equal the absolute values of the eigenvalues.</p>
+  <p style="margin-bottom:0;">For a general matrix \(\mathbf{A}\): the left singular vectors are eigenvectors of \(\mathbf{A}\mathbf{A}^T\), and the right singular vectors are eigenvectors of \(\mathbf{A}^T\mathbf{A}\).</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="spectral">17. The Spectral Theorem</h2>
+
+<p>One of the most important theorems in linear algebra, and the theoretical backbone of PCA:</p>
+
+<div class="purple-box">
+  <div class="label">Spectral Theorem (Real Symmetric Matrices)</div>
+  <p>If \(\mathbf{A}\) is a real symmetric matrix (\(\mathbf{A} = \mathbf{A}^T\)), then:</p>
+  <ol>
+    <li>All eigenvalues are <strong>real</strong></li>
+    <li>Eigenvectors corresponding to distinct eigenvalues are <strong>orthogonal</strong></li>
+    <li>\(\mathbf{A}\) can be decomposed as \(\mathbf{A} = \mathbf{Q}\mathbf{D}\mathbf{Q}^T\) where \(\mathbf{Q}\) is orthogonal (\(\mathbf{Q}^{-1} = \mathbf{Q}^T\))</li>
+  </ol>
+  <p style="margin-bottom:0;">This is why PCA works so cleanly — covariance matrices are symmetric, so their eigenvectors form a perfect orthogonal coordinate system.</p>
+</div>
+
+<div class="step-card">
+  <h4>Spectral Decomposition (Outer Product Form)</h4>
+  <p>A symmetric matrix can be written as a sum of rank-1 matrices:</p>
+  <div class="math-display">$$\mathbf{A} = \lambda_1 \mathbf{v}_1\mathbf{v}_1^T + \lambda_2 \mathbf{v}_2\mathbf{v}_2^T + \cdots + \lambda_n \mathbf{v}_n\mathbf{v}_n^T$$</div>
+  <p>Each term \(\lambda_i \mathbf{v}_i\mathbf{v}_i^T\) is a projection onto one eigenvector, weighted by its eigenvalue. This form is directly used in PCA: keep the terms with the largest \(\lambda_i\) and discard the rest.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="related">18. Related Concepts Map</h2>
+
+<p>Eigenvalues and eigenvectors are connected to many other concepts. Here's how they all fit together:</p>
+
+<table class="comparison-table">
+  <tr><th>Concept</th><th>Connection to Eigenvalues/Eigenvectors</th></tr>
+  <tr>
+    <td><strong>Determinant</strong></td>
+    <td>\(\det(\mathbf{A}) = \prod \lambda_i\). If any \(\lambda = 0\), the determinant is 0 and the matrix is singular.</td>
+  </tr>
+  <tr>
+    <td><strong>Trace</strong></td>
+    <td>\(\text{tr}(\mathbf{A}) = \sum \lambda_i\). The trace equals the sum of eigenvalues.</td>
+  </tr>
+  <tr>
+    <td><strong>Rank</strong></td>
+    <td>Rank = number of non-zero eigenvalues. A rank-deficient matrix has eigenvalue 0.</td>
+  </tr>
+  <tr>
+    <td><strong>Inverse</strong></td>
+    <td>Eigenvalues of \(\mathbf{A}^{-1}\) are \(1/\lambda_i\). Exists only if all \(\lambda_i \neq 0\).</td>
+  </tr>
+  <tr>
+    <td><strong>Null Space</strong></td>
+    <td>The null space is the eigenspace for \(\lambda = 0\).</td>
+  </tr>
+  <tr>
+    <td><strong>Positive Definite</strong></td>
+    <td>A symmetric matrix is positive definite iff ALL eigenvalues > 0. (Covariance matrices are positive semi-definite: all \(\lambda \geq 0\).)</td>
+  </tr>
+  <tr>
+    <td><strong>Condition Number</strong></td>
+    <td>\(\kappa(\mathbf{A}) = |\lambda_{\max}|/|\lambda_{\min}|\). Large condition number = numerically unstable.</td>
+  </tr>
+  <tr>
+    <td><strong>Matrix Norm</strong></td>
+    <td>The spectral norm \(\|\mathbf{A}\|_2 = \sigma_{\max}\) (largest singular value). For symmetric \(\mathbf{A}\): equals \(|\lambda_{\max}|\).</td>
+  </tr>
+  <tr>
+    <td><strong>Fourier Transform</strong></td>
+    <td>The DFT matrix has eigenvectors that are complex exponentials. Fourier analysis IS eigenvalue analysis of circulant matrices.</td>
+  </tr>
+  <tr>
+    <td><strong>Cayley-Hamilton</strong></td>
+    <td>Every matrix satisfies its own characteristic equation: if \(p(\lambda) = 0\) is the characteristic polynomial, then \(p(\mathbf{A}) = \mathbf{0}\).</td>
+  </tr>
+</table>
+
+
+<!-- ============================================== -->
+<h2 id="properties">19. All Key Properties &amp; Theorems</h2>
+
+<ul class="properties-list">
+  <li><strong>Trace = Sum:</strong> \(\displaystyle\sum_{i=1}^n \lambda_i = \text{tr}(\mathbf{A}) = \sum_{i=1}^n a_{ii}\)</li>
+  <li><strong>Determinant = Product:</strong> \(\displaystyle\prod_{i=1}^n \lambda_i = \det(\mathbf{A})\)</li>
+  <li><strong>Transpose:</strong> \(\mathbf{A}\) and \(\mathbf{A}^T\) have the same eigenvalues (but generally different eigenvectors)</li>
+  <li><strong>Powers:</strong> If \(\lambda\) is an eigenvalue of \(\mathbf{A}\), then \(\lambda^k\) is an eigenvalue of \(\mathbf{A}^k\) with the same eigenvector</li>
+  <li><strong>Inverse:</strong> If \(\lambda \neq 0\), then \(1/\lambda\) is an eigenvalue of \(\mathbf{A}^{-1}\)</li>
+  <li><strong>Shift:</strong> \(\lambda + c\) is an eigenvalue of \(\mathbf{A} + c\mathbf{I}\) (same eigenvector)</li>
+  <li><strong>Scaling:</strong> \(c\lambda\) is an eigenvalue of \(c\mathbf{A}\)</li>
+  <li><strong>Polynomial:</strong> If \(p(\lambda)\) is a polynomial, then \(p(\lambda_i)\) are eigenvalues of \(p(\mathbf{A})\)</li>
+  <li><strong>Symmetric:</strong> Symmetric matrices have all real eigenvalues and orthogonal eigenvectors</li>
+  <li><strong>Positive Definite:</strong> Symmetric + all \(\lambda > 0\) ↔ positive definite</li>
+  <li><strong>Orthogonal Matrix:</strong> All eigenvalues satisfy \(|\lambda| = 1\) (pure rotation/reflection)</li>
+  <li><strong>Idempotent (\(\mathbf{A}^2 = \mathbf{A}\)):</strong> Eigenvalues are only 0 or 1 (projection matrices)</li>
+  <li><strong>Nilpotent (\(\mathbf{A}^k = \mathbf{0}\)):</strong> All eigenvalues are 0</li>
+  <li><strong>Stochastic Matrix:</strong> Dominant eigenvalue is always 1</li>
+  <li><strong>Similar Matrices:</strong> \(\mathbf{A}\) and \(\mathbf{P}^{-1}\mathbf{A}\mathbf{P}\) have identical eigenvalues</li>
+  <li><strong>Gerschgorin Circle Theorem:</strong> Every eigenvalue lies within at least one disc centered at \(a_{ii}\) with radius \(\sum_{j\neq i} |a_{ij}|\). Useful for bounding eigenvalues without computing them.</li>
+</ul>
+
+
+<!-- ================================================================== -->
+<!--  PART VI — PRACTICE & REFERENCE                                   -->
+<!-- ================================================================== -->
+<div class="part-divider">Part VI — Practice &amp; Reference</div>
+
+<h2 id="practice">20. Practice Problems (with Solutions)</h2>
+
+<div class="step-card">
+  <h4>Problem 1 (Easy) — Diagonal Matrix</h4>
+  <p>Find eigenvalues and eigenvectors of: \(\mathbf{A} = \begin{pmatrix} 3 & 0 \\ 0 & 7 \end{pmatrix}\)</p>
+  <details>
+    <summary>Click to reveal answer</summary>
+    <div style="margin-top:12px;">
+      <p>For diagonal matrices, eigenvalues are just the diagonal entries!</p>
+      <div class="math-display">$$\lambda_1 = 3,\; \mathbf{v}_1 = \begin{pmatrix}1\\0\end{pmatrix} \qquad \lambda_2 = 7,\; \mathbf{v}_2 = \begin{pmatrix}0\\1\end{pmatrix}$$</div>
+    </div>
+  </details>
+</div>
+
+<div class="step-card">
+  <h4>Problem 2 (Medium) — Symmetric Matrix</h4>
+  <p>Find eigenvalues and eigenvectors of: \(\mathbf{B} = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}\)</p>
+  <details>
+    <summary>Click to reveal answer</summary>
+    <div style="margin-top:12px;">
+      <p>Characteristic equation: \(\lambda^2 - 2\lambda - 3 = 0 \implies (\lambda-3)(\lambda+1)=0\)</p>
+      <div class="math-display">$$\lambda_1 = 3,\; \mathbf{v}_1 = \begin{pmatrix}1\\1\end{pmatrix} \qquad \lambda_2 = -1,\; \mathbf{v}_2 = \begin{pmatrix}1\\-1\end{pmatrix}$$</div>
+      <p><em>Note the eigenvectors are orthogonal (dot product = 0), as guaranteed by the Spectral Theorem for symmetric matrices!</em></p>
+    </div>
+  </details>
+</div>
+
+<div class="step-card">
+  <h4>Problem 3 (Medium) — Markov Chain</h4>
+  <p>A particle moves between states A and B. From A: 70% stay, 30% go to B. From B: 50% stay, 50% go to A. Find the steady-state distribution.</p>
+  <details>
+    <summary>Click to reveal answer</summary>
+    <div style="margin-top:12px;">
+      <p>Transition matrix: \(\mathbf{P} = \begin{pmatrix}0.7 & 0.5 \\ 0.3 & 0.5\end{pmatrix}\)</p>
+      <p>For \(\lambda = 1\): \((\mathbf{P}-\mathbf{I})\mathbf{v}=\mathbf{0}\) gives \(-0.3v_1 + 0.5v_2 = 0 \implies v_1 = \frac{5}{3}v_2\).</p>
+      <p>Normalizing: \(\boldsymbol{\pi} = \begin{pmatrix}5/8 \\ 3/8\end{pmatrix} = \begin{pmatrix}0.625 \\ 0.375\end{pmatrix}\)</p>
+      <p>Long run: 62.5% in state A, 37.5% in state B.</p>
+    </div>
+  </details>
+</div>
+
+<div class="step-card">
+  <h4>Problem 4 (Challenge) — Complex Eigenvalues</h4>
+  <p>Find eigenvalues of: \(\mathbf{C} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}\)</p>
+  <details>
+    <summary>Click to reveal answer</summary>
+    <div style="margin-top:12px;">
+      <p>\(\lambda^2 + 1 = 0 \implies \lambda = \pm i\) (pure imaginary!)</p>
+      <p>This is a <strong>90° rotation</strong> matrix. No real vector remains on its line after rotation, which is why eigenvalues are complex. Pure imaginary eigenvalues = pure rotation (no growth or decay) = undamped oscillation.</p>
+    </div>
+  </details>
+</div>
+
+<div class="step-card">
+  <h4>Problem 5 (Challenge) — Prove the Properties</h4>
+  <p>Given \(\mathbf{A}\mathbf{v} = \lambda\mathbf{v}\), prove that \(\mathbf{A}^2\mathbf{v} = \lambda^2\mathbf{v}\).</p>
+  <details>
+    <summary>Click to reveal answer</summary>
+    <div style="margin-top:12px;">
+      <div class="math-display">$$\mathbf{A}^2\mathbf{v} = \mathbf{A}(\mathbf{A}\mathbf{v}) = \mathbf{A}(\lambda\mathbf{v}) = \lambda(\mathbf{A}\mathbf{v}) = \lambda(\lambda\mathbf{v}) = \lambda^2\mathbf{v} \quad \blacksquare$$</div>
+      <p>By induction, this generalizes to \(\mathbf{A}^k\mathbf{v} = \lambda^k\mathbf{v}\) for all positive integers \(k\).</p>
+    </div>
+  </details>
+</div>
+
+<div class="step-card">
+  <h4>Problem 6 (Hard) — 3×3 with Repeated Eigenvalue</h4>
+  <p>Find eigenvalues and eigenvectors of: \(\mathbf{A} = \begin{pmatrix} 5 & 4 & 2 \\ 4 & 5 & 2 \\ 2 & 2 & 2 \end{pmatrix}\)</p>
+  <details>
+    <summary>Click to reveal answer</summary>
+    <div style="margin-top:12px;">
+      <p>The characteristic polynomial is \(-\lambda^3 + 12\lambda^2 - 21\lambda + 10 = 0\), which factors as \(-(\lambda-10)(\lambda-1)^2 = 0\).</p>
+      <p>Eigenvalues: \(\lambda_1 = 10\), \(\lambda_2 = 1\) (multiplicity 2).</p>
+      <p>For \(\lambda = 10\): \(\mathbf{v} = \begin{pmatrix}2\\2\\1\end{pmatrix}\)</p>
+      <p>For \(\lambda = 1\): Two independent eigenvectors: \(\mathbf{v}_a = \begin{pmatrix}1\\-1\\0\end{pmatrix}\), \(\mathbf{v}_b = \begin{pmatrix}-1\\0\\1\end{pmatrix}\) (any two independent vectors in the 2D eigenspace).</p>
+      <p>Since geometric = algebraic multiplicity for both, the matrix is diagonalizable. And since \(\mathbf{A}\) is symmetric, the eigenvectors are orthogonal!</p>
+    </div>
+  </details>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="common-mistakes">21. Common Mistakes to Avoid</h2>
+
+<div class="danger-box">
+  <div class="label">Mistake 1: Forgetting \(\mathbf{v} \neq \mathbf{0}\)</div>
+  <p>The zero vector \(\mathbf{v} = \mathbf{0}\) always satisfies \(\mathbf{A}\mathbf{v} = \lambda\mathbf{v}\) for any \(\lambda\). But it's NOT an eigenvector! Eigenvectors must be non-zero.</p>
+</div>
+
+<div class="danger-box">
+  <div class="label">Mistake 2: Confusing Eigenvalue 0 with "No Eigenvalue"</div>
+  <p>\(\lambda = 0\) IS a valid eigenvalue. It means the eigenvector gets mapped to the zero vector: \(\mathbf{A}\mathbf{v} = \mathbf{0}\). This happens when \(\mathbf{A}\) is singular.</p>
+</div>
+
+<div class="danger-box">
+  <div class="label">Mistake 3: Wrong Determinant Setup</div>
+  <p>It's \(\det(\mathbf{A} - \lambda\mathbf{I}) = 0\), NOT \(\det(\mathbf{A}) - \lambda = 0\). The \(\lambda\) goes on the diagonal through the identity matrix, then you take the determinant of the whole thing.</p>
+</div>
+
+<div class="danger-box">
+  <div class="label">Mistake 4: Assuming All Matrices Are Diagonalizable</div>
+  <p>The matrix \(\begin{pmatrix}1 & 1\\0 & 1\end{pmatrix}\) has \(\lambda = 1\) (double), but only one eigenvector \(\begin{pmatrix}1\\0\end{pmatrix}\). It's NOT diagonalizable. You need Jordan form.</p>
+</div>
+
+<div class="danger-box">
+  <div class="label">Mistake 5: Non-Square Matrices</div>
+  <p>Only <strong>square matrices</strong> have eigenvalues and eigenvectors. For non-square matrices, use SVD instead.</p>
+</div>
+
+<div class="danger-box">
+  <div class="label">Mistake 6: Thinking Eigenvectors Are Unique</div>
+  <p>Any scalar multiple of an eigenvector is also an eigenvector. The direction matters, not the length. That's why we often normalize to unit length.</p>
+</div>
+
+
+<!-- ============================================== -->
+<h2 id="recipe">22. Quick Reference — The Recipe</h2>
+
+<ol class="recipe-list">
+  <li>Write out \(\mathbf{A} - \lambda\,\mathbf{I}\)</li>
+  <li>Compute \(\det(\mathbf{A} - \lambda\,\mathbf{I}) = 0\) → <strong>characteristic equation</strong></li>
+  <li>Solve for \(\lambda\) → these are your <strong>eigenvalues</strong></li>
+  <li>For each \(\lambda\), solve \((\mathbf{A} - \lambda\,\mathbf{I})\,\mathbf{v} = \mathbf{0}\) via row reduction → <strong>eigenvectors</strong></li>
+  <li>Verify by checking \(\mathbf{A}\mathbf{v} = \lambda\,\mathbf{v}\)</li>
+  <li>Quick sanity check: do eigenvalues sum to trace? Multiply to determinant?</li>
+</ol>
+
+
+<!-- ============================================== -->
+<h2 id="python">23. Python / NumPy Cheat Sheet</h2>
+
+<div class="step-card" style="font-family: 'Courier New', monospace; font-size: 0.95em; background: #1a202c; color: #e2e8f0; line-height: 1.6;">
+<pre style="margin:0; white-space: pre-wrap;">
+<span style="color:#68d391;"># === Basic Eigenvalue Computation ===</span>
+<span style="color:#63b3ed;">import</span> numpy <span style="color:#63b3ed;">as</span> np
+
+A = np.array([[4, 1],
+              [2, 3]])
+
+<span style="color:#68d391;"># Get eigenvalues and eigenvectors</span>
+eigenvalues, eigenvectors = np.linalg.eig(A)
+
+<span style="color:#63b3ed;">print</span>(<span style="color:#f6ad55;">"Eigenvalues:"</span>, eigenvalues)
+<span style="color:#68d391;"># Output: [5. 2.]</span>
+
+<span style="color:#63b3ed;">print</span>(<span style="color:#f6ad55;">"Eigenvectors (columns):"</span>)
+<span style="color:#63b3ed;">print</span>(eigenvectors)
+
+<span style="color:#68d391;"># === For Symmetric Matrices (Faster & More Stable) ===</span>
+C = np.array([[4, 2],
+              [2, 3]])
+
+eigenvalues, eigenvectors = np.linalg.eigh(C)  <span style="color:#68d391;"># 'h' = Hermitian/symmetric</span>
+<span style="color:#68d391;"># Returns sorted eigenvalues and orthonormal eigenvectors</span>
+
+<span style="color:#68d391;"># === PCA from Scratch ===</span>
+X = np.random.randn(100, 5)  <span style="color:#68d391;"># 100 samples, 5 features</span>
+X_centered = X - X.mean(axis=0)
+cov_matrix = np.cov(X_centered.T)
+
+evals, evecs = np.linalg.eigh(cov_matrix)
+<span style="color:#68d391;"># Sort by descending eigenvalue</span>
+idx = np.argsort(evals)[::-1]
+evals = evals[idx]
+evecs = evecs[:, idx]
+
+<span style="color:#68d391;"># Variance explained</span>
+variance_ratio = evals / evals.sum()
+<span style="color:#63b3ed;">print</span>(<span style="color:#f6ad55;">"Variance explained:"</span>, variance_ratio)
+
+<span style="color:#68d391;"># Project onto top 2 components</span>
+X_pca = X_centered @ evecs[:, :2]
+
+<span style="color:#68d391;"># === Verify: A @ v = lambda * v ===</span>
+<span style="color:#63b3ed;">for</span> i <span style="color:#63b3ed;">in</span> range(len(eigenvalues)):
+    lhs = A @ eigenvectors[:, i]
+    rhs = eigenvalues[i] * eigenvectors[:, i]
+    <span style="color:#63b3ed;">print</span>(f<span style="color:#f6ad55;">"Check λ={eigenvalues[i]:.2f}:"</span>,
+          np.allclose(lhs, rhs))  <span style="color:#68d391;"># Should print True</span>
+
+<span style="color:#68d391;"># === SVD ===</span>
+U, S, Vt = np.linalg.svd(A)
+<span style="color:#68d391;"># S contains singular values</span>
+<span style="color:#68d391;"># For symmetric A: singular values = |eigenvalues|</span>
+
+<span style="color:#68d391;"># === Useful: Condition Number ===</span>
+cond = np.linalg.cond(A)
+<span style="color:#68d391;"># = |λ_max| / |λ_min|. Large = numerically unstable</span>
+</pre>
+</div>
+
+
+<br>
+<hr style="margin-top: 50px;">
+<p style="text-align:center; color:var(--gray); margin-top:20px; font-style:italic; font-size: 1.05em;">
+  "The theory of eigenvalues is one of the great achievements of mathematics. Virtually every branch of science and engineering uses it."
+</p>
+<p style="text-align:center; color:var(--gray); font-size: 0.9em;">
+  Master eigenvalues and eigenvectors, and PCA, spectral methods, differential equations, and dynamical systems will feel natural.
+</p>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "\\(", right: "\\)", display: false}
+      ],
+      throwOnError: false
+    });
+  });
+</script>
+</body>
+</html>
