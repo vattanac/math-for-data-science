@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eigenvalues &amp; Eigenvectors — Ultimate Resource Library</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --accent: #2b6cb0;
+    --light-bg: #ebf4ff;
+    --success: #276749;
+    --success-bg: #f0fff4;
+    --warning: #975a16;
+    --warning-bg: #fffff0;
+    --purple: #553c9a;
+    --purple-bg: #faf5ff;
+    --red: #9b2c2c;
+    --red-bg: #fff5f5;
+    --teal: #285e61;
+    --teal-bg: #e6fffa;
+    --orange: #c05621;
+    --orange-bg: #fffaf0;
+    --border: #bee3f8;
+    --text: #2d3748;
+    --gray: #718096;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    background: #fafbff;
+  }
+  h1 {
+    font-size: 2.2em;
+    color: var(--primary);
+    text-align: center;
+    margin-bottom: 5px;
+  }
+  .subtitle {
+    text-align: center;
+    color: var(--gray);
+    font-style: italic;
+    margin-bottom: 10px;
+    font-size: 1.05em;
+  }
+  .stats-bar {
+    text-align: center;
+    margin-bottom: 35px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    background: var(--light-bg);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 0.85em;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  h2 {
+    font-size: 1.5em;
+    color: var(--primary);
+    margin-top: 50px;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .icon { font-size: 1.2em; }
+  h3 {
+    font-size: 1.15em;
+    color: var(--accent);
+    margin-top: 24px;
+    margin-bottom: 10px;
+  }
+  p { margin-bottom: 12px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .resource-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 14px 0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    transition: box-shadow 0.2s;
+  }
+  .resource-card:hover {
+    box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  }
+  .resource-card h4 {
+    font-size: 1.1em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .resource-card h4 a { color: var(--primary); }
+  .resource-card h4 a:hover { color: var(--accent); }
+  .resource-card .meta {
+    font-size: 0.85em;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+  .resource-card .desc {
+    font-size: 0.95em;
+    line-height: 1.6;
+  }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 0.75em;
+    font-weight: 700;
+    margin-right: 5px;
+    margin-bottom: 4px;
+    letter-spacing: 0.3px;
+  }
+  .tag-free { background: #c6f6d5; color: #276749; }
+  .tag-pdf { background: #fed7d7; color: #9b2c2c; }
+  .tag-video { background: #e9d8fd; color: #553c9a; }
+  .tag-book { background: #fefcbf; color: #975a16; }
+  .tag-course { background: #bee3f8; color: #2b6cb0; }
+  .tag-paper { background: #e2e8f0; color: #4a5568; }
+  .tag-lang { background: #feebc8; color: #c05621; }
+  .tag-beginner { background: #c6f6d5; color: #276749; border: 1px solid #9ae6b4; }
+  .tag-intermediate { background: #fefcbf; color: #975a16; border: 1px solid #f6e05e; }
+  .tag-advanced { background: #fed7d7; color: #9b2c2c; border: 1px solid #feb2b2; }
+
+  .level-guide {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 24px;
+    margin-bottom: 30px;
+    font-size: 0.9em;
+  }
+  .level-guide strong { color: var(--primary); }
+
+  .section-box {
+    border-left: 4px solid var(--accent);
+    padding-left: 20px;
+    margin: 20px 0;
+  }
+
+  .toc {
+    background: #f7fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 30px;
+    margin-bottom: 35px;
+    columns: 2;
+    column-gap: 30px;
+  }
+  .toc a { display: block; padding: 3px 0; }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  @media (max-width: 700px) {
+    body { padding: 20px 15px; }
+    h1 { font-size: 1.6em; }
+    .toc { columns: 1; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Eigenvalues &amp; Eigenvectors</h1>
+<p class="subtitle">The Ultimate Resource Library — Books, Lectures, Videos, Papers &amp; More</p>
+
+<div class="stats-bar">
+  <span class="stat">50+ Resources</span>
+  <span class="stat">15+ Free Textbooks</span>
+  <span class="stat">10+ Video Series</span>
+  <span class="stat">7 Languages</span>
+  <span class="stat">20+ Universities</span>
+</div>
+
+<div class="toc">
+  <a href="#textbooks"><strong>1.</strong> Textbooks (Paid)</a>
+  <a href="#free-textbooks"><strong>2.</strong> Free / Open-Access Textbooks</a>
+  <a href="#mit"><strong>3.</strong> MIT Lecture Notes &amp; Courses</a>
+  <a href="#stanford"><strong>4.</strong> Stanford Lecture Notes</a>
+  <a href="#other-uni"><strong>5.</strong> Other University Lecture Notes</a>
+  <a href="#video"><strong>6.</strong> Video Courses &amp; Playlists</a>
+  <a href="#mooc"><strong>7.</strong> MOOCs &amp; Online Platforms</a>
+  <a href="#data-science"><strong>8.</strong> Data Science Focused</a>
+  <a href="#papers"><strong>9.</strong> Research Papers &amp; Surveys</a>
+  <a href="#multilingual"><strong>10.</strong> Multi-Language Resources</a>
+  <a href="#interactive"><strong>11.</strong> Interactive Tools</a>
+  <a href="#cheatsheets"><strong>12.</strong> Cheat Sheets &amp; Quick Refs</a>
+</div>
+
+<div class="level-guide">
+  <strong>Level Guide:</strong>
+  <span class="tag tag-beginner">Beginner</span> First-time learners, no prerequisites needed &nbsp;
+  <span class="tag tag-intermediate">Intermediate</span> Requires basic matrix knowledge &nbsp;
+  <span class="tag tag-advanced">Advanced</span> Graduate-level or research-oriented
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="textbooks"><span class="icon">&#128214;</span> 1. Textbooks (Classic &amp; Modern)</h2>
+
+<div class="resource-card">
+  <h4>Introduction to Linear Algebra — Gilbert Strang</h4>
+  <div class="meta">MIT Press | 6th Edition, 2023 | ~600 pages</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">The gold standard textbook for linear algebra. Strang's intuitive, geometric approach makes eigenvalues come alive. Chapters 6 covers eigenvalues, diagonalization, and differential equations. Widely used at MIT and hundreds of universities worldwide. Companion video lectures are free on MIT OCW.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra and Its Applications — David C. Lay, Steven R. Lay, Judi J. McDonald</h4>
+  <div class="meta">Pearson | 6th Edition, 2021 | ~576 pages</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">One of the most widely adopted linear algebra textbooks in the world. Excellent for building computational intuition with eigenvalues and eigenvectors. Chapter 5 is dedicated entirely to eigenvalues with many real-world applications. Extremely clear writing.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra Done Right — Sheldon Axler</h4>
+  <div class="meta">Springer | 4th Edition, 2024 | <strong>FREE Open Access</strong></div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-free">Free</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">A beautifully written, proof-focused textbook that takes a "determinant-free" approach to eigenvalues — introducing them through the concept of invariant subspaces. The 4th edition is legally free as Open Access. Chapters 5 (Eigenvalues &amp; Eigenvectors) and 7 (Operators on Inner Product Spaces / Spectral Theorem) are masterful.</p>
+  <p><a href="https://linear.axler.net/LADR4e.pdf" target="_blank">&#128279; Download Free PDF (4th Edition)</a></p>
+  <p><a href="https://linear.axler.net/Eigenvalues.pdf" target="_blank">&#128279; Chapter on Eigenvalues (standalone PDF)</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Matrix Analysis and Applied Linear Algebra — Carl D. Meyer</h4>
+  <div class="meta">SIAM | 2nd Edition, 2023 | ~890 pages</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Comprehensive treatment connecting theory to applications. Deep coverage of eigenvalue perturbation theory, Gerschgorin circles, and the power method. Excellent for engineers and applied mathematicians.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Matrix Computations — Gene H. Golub &amp; Charles F. Van Loan</h4>
+  <div class="meta">Johns Hopkins University Press | 4th Edition | ~756 pages</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">The "bible" of numerical linear algebra. Covers QR algorithm, Lanczos method, Jacobi iteration, and every numerical method for computing eigenvalues. Essential for anyone implementing eigenvalue algorithms in production code.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Practical Linear Algebra for Data Science — Mike X Cohen</h4>
+  <div class="meta">O'Reilly | 2022 | ~330 pages</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Focused specifically on linear algebra for data scientists. Covers eigendecomposition, PCA, SVD, and dimensionality reduction with Python code. Chapters 13–15 are devoted to eigenvalues, SVD, and applications. Uses NumPy throughout.</p>
+  <p><a href="https://www.oreilly.com/library/view/practical-linear-algebra/9781098120603/" target="_blank">&#128279; O'Reilly Page</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra: Theory and Applications — Raju K. George &amp; Abhijith Ajayakumar</h4>
+  <div class="meta">2024 | 500+ solved problems</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Two-part structure: Part I covers theory (vector spaces, eigenvalues), Part II has 500+ solved problems with engineering and real-world applications. Great for practice and exam preparation.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra — Friedberg, Insel &amp; Spence</h4>
+  <div class="meta">Pearson | 5th Edition | ~600 pages</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">A rigorous, proof-based textbook used in many advanced undergraduate courses. Chapter 5 on eigenvalues includes diagonalization, invariant subspaces, and the Cayley-Hamilton Theorem. Excellent for math majors.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra — Serge Lang</h4>
+  <div class="meta">Springer | 3rd Edition</div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">A concise, elegant treatment by a master mathematician. Covers eigenvalues, spectral theorem, Jordan canonical form. Best for students with some mathematical maturity.</p>
+</div>
+
+<div class="resource-card">
+  <h4>Introduction to Applied Linear Algebra — Stephen Boyd &amp; Lieven Vandenberghe</h4>
+  <div class="meta">Cambridge University Press | 2018 | <strong>FREE PDF</strong></div>
+  <span class="tag tag-book">Book</span> <span class="tag tag-free">Free</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">By Stanford professors. Focuses on applications: least squares, data fitting, and optimization. While it doesn't focus heavily on eigenvalues directly, it provides essential context for how linear algebra is applied in data science and control. The PDF is legally free.</p>
+  <p><a href="https://web.stanford.edu/~boyd/vmls/vmls.pdf" target="_blank">&#128279; Download Free PDF</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="free-textbooks"><span class="icon">&#127873;</span> 2. Free / Open-Access Textbooks</h2>
+
+<div class="resource-card">
+  <h4>Linear Algebra Done Right (4th Ed.) — Sheldon Axler</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Full textbook legally free under Open Access from Springer. One of the most elegant linear algebra books ever written.</p>
+  <p><a href="https://linear.axler.net/LADR4e.pdf" target="_blank">&#128279; Download Full Book PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra — Jim Hefferon (4th Edition)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">A complete, free linear algebra textbook covering eigenvalues, eigenvectors, diagonalization, and Jordan form. Comes with a full solutions manual, also free. Covers 400+ exercises.</p>
+  <p><a href="https://hefferon.net/linearalgebra/" target="_blank">&#128279; Download from Author's Site</a></p>
+  <p><a href="https://www.cs.ox.ac.uk/files/12921/book.pdf" target="_blank">&#128279; Direct PDF (Oxford mirror)</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra with Applications (Open Edition) — W. Keith Nicholson</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Originally published by McGraw-Hill, now available free as an open edition. Covers eigenvalues, diagonalization, and applications including Markov chains and dynamical systems. 650+ pages.</p>
+  <p><a href="https://math.emory.edu/~lchen41/teaching/2020_Fall/Nicholson-OpenLAWA-2019A.pdf" target="_blank">&#128279; Download Free PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra in Twenty Five Lectures — Tom Denton &amp; Andrew Waldron</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">UC Davis lecture notes structured as a full textbook. Covers eigenvalues, eigenvectors, diagonalization, Jordan form. Clear, concise, and organized by lecture.</p>
+  <p><a href="https://www.math.ucdavis.edu/~linear/linear.pdf" target="_blank">&#128279; Download Free PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>A First Course in Linear Algebra — Robert A. Beezer</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Free, open-source textbook. Chapter EE covers eigenvalues and eigenvectors. Available online and as PDF. Part of the Open Textbook Library.</p>
+  <p><a href="https://linear.pugetsound.edu/fcla/front-matter.html" target="_blank">&#128279; Read Online (HTML)</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Interactive Linear Algebra — Dan Margalit &amp; Joseph Rabinoff (Georgia Tech)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Beautiful, interactive online textbook with embedded visualizations. Chapter 5 covers eigenvalues with interactive demos showing how eigenvectors behave under transformation.</p>
+  <p><a href="https://textbooks.math.gatech.edu/ila/" target="_blank">&#128279; Read Online (Interactive)</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Mathematics for Machine Learning — Marc Peter Deisenroth, A. Aldo Faber, Cheng Soon Ong</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Chapter 4 covers Matrix Decompositions (eigendecomposition, SVD). Chapter 10 covers PCA as a direct application. Bridges linear algebra and machine learning perfectly.</p>
+  <p><a href="https://mml-book.github.io/book/mml-book.pdf" target="_blank">&#128279; Download Free PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Linear Algebra — Open Textbook Library (U. of Minnesota)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Curated open textbook with chapter 5 on eigenvalues. Exercises link directly to solutions. Clean formatting.</p>
+  <p><a href="https://open.umn.edu/opentextbooks/textbooks/24" target="_blank">&#128279; Access via Open Textbook Library</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="mit"><span class="icon">&#127979;</span> 3. MIT Lecture Notes &amp; Courses</h2>
+
+<div class="resource-card">
+  <h4>MIT 18.06 — Linear Algebra (Gilbert Strang)</h4>
+  <div class="meta">MIT OpenCourseWare | 34 Video Lectures + Notes + Problems</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">THE most famous linear algebra course in the world. Lecture 21 covers eigenvalues &amp; eigenvectors, Lecture 22 covers diagonalization, Lectures 23–24 cover differential equations and Markov matrices. Strang's teaching is legendary.</p>
+  <p><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/" target="_blank">&#128279; Full Video Lectures</a></p>
+  <p><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-21-eigenvalues-and-eigenvectors/" target="_blank">&#128279; Lecture 21: Eigenvalues &amp; Eigenvectors</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>MIT 18.06SC — Linear Algebra (Scholar Version)</h4>
+  <div class="meta">MIT OpenCourseWare | Enhanced with recitations &amp; problem sets</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">The "Scholar" version includes additional recitation videos, problem sets with solutions, and study guides. Section 2.8 is the eigenvalue/eigenvector summary.</p>
+  <p><a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/1999c9f4accdbef05571a1014438f8dd_MIT18_06SCF11_Ses2.8sum.pdf" target="_blank">&#128279; Eigenvalues Summary PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>MIT 18.065 — Matrix Methods in Data Analysis, Signal Processing, and ML (Strang)</h4>
+  <div class="meta">MIT OpenCourseWare | 2018 | Advanced applications</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Strang's more advanced course focusing on SVD, PCA, deep learning connections, and eigenvalue applications in data science. A perfect follow-up to 18.06.</p>
+  <p><a href="https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/" target="_blank">&#128279; Course Page</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Gilbert Strang's Chapter 6 Notes — Eigenvalues &amp; Eigenvectors</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span>
+  <p class="desc">The complete Chapter 6.1 from Strang's "Introduction to Linear Algebra" textbook, made available as a free sample.</p>
+  <p><a href="https://math.mit.edu/~gs/linearalgebra/ila5/linearalgebra5_6-1.pdf" target="_blank">&#128279; Chapter 6.1 PDF</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="stanford"><span class="icon">&#127979;</span> 4. Stanford Lecture Notes</h2>
+
+<div class="resource-card">
+  <h4>Stanford CS229 — Linear Algebra Review and Reference</h4>
+  <div class="meta">Zico Kolter, updated by Chuong Do</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Concise review covering eigenvalues as optimization (Rayleigh quotient), matrix calculus, and applications in machine learning. Used as background material for Stanford's ML course.</p>
+  <p><a href="https://cs229.stanford.edu/section/cs229-linalg.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Stanford CS359G — Eigenvalues and Eigenvectors (Luca Trevisan)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">Lecture on eigenvalues of Hermitian matrices, spectral theorem proof, and applications in spectral graph theory. From Stanford's algorithms course.</p>
+  <p><a href="https://theory.stanford.edu/~trevisan/cs359g/lecture02.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Stanford CS205A — Eigenvectors (Chapter 5)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Notes from Stanford's Mathematical Methods for Robotics, Vision, and Graphics. Covers eigenvalues with applications in computer graphics and physics simulation.</p>
+  <p><a href="https://graphics.stanford.edu/courses/cs205a-13-fall/assets/notes/chapter5.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Stanford EE263 — Eigenvectors and Diagonalization (Stephen Boyd)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Lecture notes from the famous Stephen Boyd (of convex optimization fame). Covers eigenvectors, diagonalization, and applications in linear dynamical systems.</p>
+  <p><a href="https://see.stanford.edu/materials/lsoeldsee263/11-eig.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Stanford CME335 — Advanced Topics in Numerical Linear Algebra</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">Graduate-level numerical methods for eigenvalue computation. Covers QR algorithm, Krylov subspace methods, and large-scale eigenvalue problems.</p>
+  <p><a href="https://web.stanford.edu/class/cme335/lecture1.pdf" target="_blank">&#128279; Lecture 1 PDF</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="other-uni"><span class="icon">&#128218;</span> 5. Other University Lecture Notes</h2>
+
+<div class="resource-card">
+  <h4>Purdue University — Eigenvalues and Eigenvectors (Yufei Tao)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Clear, self-contained lecture notes covering the definition, computation, and basic properties. Great for quick review.</p>
+  <p><a href="https://www.math.purdue.edu/~liu1957/MA262_files/eigen.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>University of Houston — Eigenvalues &amp; Eigenvectors (Math 2331)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Lecture slides covering Section 5.1 with worked examples and geometric interpretations. Useful for exam review.</p>
+  <p><a href="https://www.math.uh.edu/~jiwenhe/math2331/lectures/sec5_1.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Boston University — Linear Algebra, Differential Equations &amp; More (John Baillieul)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Comprehensive notes bridging linear algebra with differential equations and control theory. Shows how eigenvalues connect to system stability.</p>
+  <p><a href="https://people.bu.edu/johnb/notes.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Universit&eacute; de Montr&eacute;al — Linear Algebra Notes (David Lerner)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Department of Mathematics lecture notes covering the fundamentals of linear algebra including eigenvalue decomposition.</p>
+  <p><a href="https://www-labs.iro.umontreal.ca/~grabus/courses/ift6760_files/LANotes.lerner.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Mississippi State University — Linear Algebra Lecture Notes</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Full-semester lecture notes with companion YouTube videos. Covers eigenvalues, diagonalization, and applications.</p>
+  <p><a href="https://skim.math.msstate.edu/LectureNotes/Linear_Algebra_LectureNote.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Open University of Lethbridge — Linear Algebra (Open Textbook)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Canadian open math textbook covering linear algebra. Available as interactive HTML.</p>
+  <p><a href="https://opentext.uleth.ca/linalg.html" target="_blank">&#128279; Read Online</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="video"><span class="icon">&#127909;</span> 6. Video Courses &amp; Playlists</h2>
+
+<div class="resource-card">
+  <h4>3Blue1Brown — Essence of Linear Algebra</h4>
+  <div class="meta">YouTube | 16 episodes | ~3.5 hours total</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">The most beautiful visual explanation of linear algebra ever created. Episode 14 covers eigenvectors and eigenvalues with stunning animations. Episode 15 shows a quick trick for computing eigenvalues of 2x2 matrices. Absolutely essential viewing.</p>
+  <p><a href="https://www.3blue1brown.com/lessons/eigenvalues" target="_blank">&#128279; Eigenvectors &amp; Eigenvalues Lesson</a></p>
+  <p><a href="https://www.3blue1brown.com/lessons/quick-eigen" target="_blank">&#128279; Quick Trick for Computing Eigenvalues</a></p>
+  <p><a href="https://www.3blue1brown.com/topics/linear-algebra" target="_blank">&#128279; Full Series</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>MIT OCW — Gilbert Strang's Lectures (18.06)</h4>
+  <div class="meta">YouTube / MIT OCW | 34 lectures</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">The complete MIT linear algebra course. Strang is a legendary teacher. Lectures 21–25 cover eigenvalues, diagonalization, differential equations, symmetric matrices, and positive definite matrices.</p>
+  <p><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/" target="_blank">&#128279; All Video Lectures</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Khan Academy — Eigenvalues &amp; Eigenvectors</h4>
+  <div class="meta">khanacademy.org | Multiple videos + exercises</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Step-by-step video explanations with practice exercises. Perfect for absolute beginners who need patient, detailed explanations of every calculation step.</p>
+  <p><a href="https://www.khanacademy.org/math/linear-algebra/alternate-bases/eigen-everything/v/linear-algebra-introduction-to-eigenvalues-and-eigenvectors" target="_blank">&#128279; Introduction to Eigenvalues &amp; Eigenvectors</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Dr. Trefor Bazett — Linear Algebra Full Course</h4>
+  <div class="meta">YouTube | ~10 hours</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Called "the best online course on Linear Algebra" by many students. Covers eigenvalues, diagonalization, and spectral theory with clear visual explanations and great energy. Available freely on YouTube.</p>
+  <p><a href="https://www.youtube.com/playlist?list=PLHXZ9OQGMqxfUl0tcqPNTJsb7R6BqSLo6" target="_blank">&#128279; YouTube Playlist</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Professor Leonard — Linear Algebra Lectures</h4>
+  <div class="meta">YouTube | Full semester course</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Extremely detailed, patient, and thorough explanations. Great for students who need every single step spelled out. Popular among community college and university students.</p>
+  <p><a href="https://www.youtube.com/playlist?list=PLDesaqWTN6ESk16YRmzuJ8f6-rnuy0Ry7" target="_blank">&#128279; YouTube Playlist</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Sheldon Axler — Linear Algebra Done Right Video Series</h4>
+  <div class="meta">YouTube | Companion to the textbook</div>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Axler himself teaches through his textbook, covering generalized eigenvectors, Jordan form, and the spectral theorem. Great companion to the free PDF textbook.</p>
+  <p><a href="https://www.youtube.com/playlist?list=PLGAnmvB9m7zOBVCZBUUmSinFV0wEir2Vw" target="_blank">&#128279; YouTube Playlist</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Understand The Math — Linear Algebra with Guided Notes</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Videos paired with downloadable guided notes PDFs. Covers eigenvalues, eigenvectors, and their applications.</p>
+  <p><a href="https://www.understandthemath.com/linear-algebra" target="_blank">&#128279; Course Page</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="mooc"><span class="icon">&#127891;</span> 7. MOOCs &amp; Online Platforms</h2>
+
+<div class="resource-card">
+  <h4>Coursera — Mathematics for Machine Learning: Linear Algebra (Imperial College London)</h4>
+  <span class="tag tag-course">Course</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Focused specifically on the linear algebra needed for ML. Week 5 covers eigenvalues, eigenvectors, and their role in PCA. Taught by Imperial College faculty. Can audit for free.</p>
+  <p><a href="https://www.coursera.org/learn/linear-algebra-machine-learning" target="_blank">&#128279; Coursera Page</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Coursera — Matrix Algebra for Engineers (Jeffrey Chasnov, HKUST)</h4>
+  <span class="tag tag-course">Course</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Concise course covering matrix operations, eigenvalues, and applications to engineering problems. Can audit for free.</p>
+  <p><a href="https://www.coursera.org/learn/matrix-algebra-engineers" target="_blank">&#128279; Coursera Page</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>edX — Linear Algebra: Foundations to Frontiers (UT Austin)</h4>
+  <span class="tag tag-course">Course</span> <span class="tag tag-free">Free</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Rigorous course from UT Austin covering eigenvalues and their computation. Includes programming exercises in MATLAB/Octave.</p>
+  <p><a href="https://www.edx.org/learn/linear-algebra/the-university-of-texas-at-austin-linear-algebra-foundations-to-frontiers" target="_blank">&#128279; edX Page</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Class Central — 1600+ Linear Algebra Courses</h4>
+  <span class="tag tag-course">Directory</span> <span class="tag tag-free">Free</span>
+  <p class="desc">Aggregator of 1600+ online linear algebra courses from universities worldwide. Filter by level, language, and platform.</p>
+  <p><a href="https://www.classcentral.com/subject/linear-algebra" target="_blank">&#128279; Browse Courses</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="data-science"><span class="icon">&#128202;</span> 8. Data Science–Focused Resources</h2>
+
+<div class="resource-card">
+  <h4>Mathematics for Machine Learning (Textbook) — Deisenroth, Faber, Ong</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Ch. 4: Matrix Decompositions (Eigendecomposition, SVD). Ch. 10: Dimensionality Reduction with PCA. The bridge between linear algebra and ML.</p>
+  <p><a href="https://mml-book.github.io/book/mml-book.pdf" target="_blank">&#128279; Download Free PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>The Matrix Cookbook — Kaare Brandt Petersen &amp; Michael Syskind Pedersen</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">72-page reference of matrix identities, derivatives, and decompositions. Section 4 covers eigenvalue identities. Essential desk reference for ML researchers.</p>
+  <p><a href="https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Stanford CS229 — Linear Algebra Review</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Compact review of eigenvalues, matrix calculus, and optimization for Andrew Ng's Machine Learning course.</p>
+  <p><a href="https://cs229.stanford.edu/section/cs229-linalg.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>StatQuest — PCA / Eigenvalue Videos (Josh Starmer)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-beginner">Beginner</span>
+  <p class="desc">Extremely popular "BAM!" style videos explaining PCA, eigenvalues in context of data science. Makes statistics fun and accessible.</p>
+  <p><a href="https://www.youtube.com/watch?v=FgakZw6K1QQ" target="_blank">&#128279; PCA Step-by-Step (YouTube)</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="papers"><span class="icon">&#128220;</span> 9. Research Papers &amp; Surveys</h2>
+
+<div class="resource-card">
+  <h4>Eigenvectors from Eigenvalues: A Survey (Denton, Parke, Tao, Zhang)</h4>
+  <div class="meta">arXiv:1908.03795 | 2019</div>
+  <span class="tag tag-paper">Paper</span> <span class="tag tag-free">Free</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">A remarkable identity relating eigenvector components to eigenvalues of matrix minors, co-authored by Fields Medalist Terence Tao. Surveys appearances in random matrix theory, neutrino physics, graph theory, and numerical linear algebra.</p>
+  <p><a href="https://arxiv.org/abs/1908.03795" target="_blank">&#128279; arXiv Paper</a></p>
+  <p><a href="https://terrytao.wordpress.com/2019/12/03/eigenvectors-from-eigenvalues-a-survey-of-a-basic-identity-in-linear-algebra/" target="_blank">&#128279; Terence Tao's Blog Post</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Eigenvectors of Random Matrices: A Survey (Rudelson &amp; Vershynin)</h4>
+  <div class="meta">arXiv:1601.03678 | 2016</div>
+  <span class="tag tag-paper">Paper</span> <span class="tag tag-free">Free</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">Properties of eigenvectors of large random matrices and their role in combinatorics, theoretical computer science, and statistics.</p>
+  <p><a href="https://arxiv.org/abs/1601.03678" target="_blank">&#128279; arXiv Paper</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Teaching Eigenvalues in the Context of AI (2024)</h4>
+  <div class="meta">ACM Conference on Intelligent Education and Computer Technology</div>
+  <span class="tag tag-paper">Paper</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Modern research on how to teach eigenvalues and eigenvectors using AI applications as motivation. Useful for educators.</p>
+  <p><a href="https://dl.acm.org/doi/10.1145/3687311.3687342" target="_blank">&#128279; ACM Paper</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Eigenvalue Problems Research Papers — Academia.edu</h4>
+  <span class="tag tag-paper">Papers</span> <span class="tag tag-free">Free</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">Collection of research papers on eigenvalue problems across disciplines — from pure mathematics to physics and engineering.</p>
+  <p><a href="https://www.academia.edu/Documents/in/Eigenvalues_and_Eigenvectors" target="_blank">&#128279; Browse Papers</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="multilingual"><span class="icon">&#127760;</span> 10. Multi-Language Resources</h2>
+
+<h3>&#127471;&#127477; Japanese (&#26085;&#26412;&#35486;)</h3>
+
+<div class="resource-card">
+  <h4>&#32218;&#24418;&#20195;&#25968;&#23398;&#20837;&#38272; (Introduction to Linear Algebra) — Full Textbook</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-lang">Japanese</span>
+  <p class="desc">Complete university-level linear algebra textbook in Japanese. Covers &#22266;&#26377;&#20516; (eigenvalues) and &#22266;&#26377;&#12505;&#12463;&#12488;&#12523; (eigenvectors) thoroughly.</p>
+  <p><a href="https://www7b.biglobe.ne.jp/~h-kuroda/pdf/text_linear_algebra.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>&#32218;&#24418;&#20195;&#25968;&#23398;&#35611;&#32681;&#12494;&#12540;&#12488; (Linear Algebra Lecture Notes) — Kanagawa University</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-lang">Japanese</span>
+  <p class="desc">University lecture notes designed for first-year students. Covers linear systems, matrices, determinants, eigenvalues, and diagonalization.</p>
+  <p><a href="http://www.math.kanagawa-u.ac.jp/mine/linear_alg/linear_alg_2017_02_28.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>&#22266;&#26377;&#20516;&#12392;&#22266;&#26377;&#12505;&#12463;&#12488;&#12523;&#12398;&#27714;&#12417;&#26041; (How to Find Eigenvalues &amp; Eigenvectors)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">Japanese</span>
+  <p class="desc">Step-by-step tutorial site explaining eigenvalue computation with examples — "Linear Algebra Explained So Even the Universe Can Understand."</p>
+  <p><a href="https://linear-algebra.com/entry/eigenvalue" target="_blank">&#128279; Read Online</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>&#12358;&#12373;&#12366;&#12391;&#12418;&#12431;&#12363;&#12427;&#32218;&#24418;&#20195;&#25968; (Even a Rabbit Can Understand Linear Algebra)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">Japanese</span>
+  <p class="desc">Charming, beginner-friendly tutorial with cute illustrations. Covers eigenvalues and eigenvectors for first-year university students.</p>
+  <p><a href="https://www.momoyama-usagi.com/entry/math-linear-algebra15" target="_blank">&#128279; Read Online</a></p>
+</div>
+
+<h3>&#127467;&#127479; French (Fran&ccedil;ais)</h3>
+
+<div class="resource-card">
+  <h4>Alg&egrave;bre Lin&eacute;aire — Universit&eacute; de Montr&eacute;al Notes</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-lang">French</span>
+  <p class="desc">Lecture notes from Universit&eacute; de Montr&eacute;al. Covers "valeurs propres" (eigenvalues) and "vecteurs propres" (eigenvectors). In French terminology, "propre" means "own" — same root as the German "eigen."</p>
+  <p><a href="https://www-labs.iro.umontreal.ca/~grabus/courses/ift6760_files/LANotes.lerner.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<h3>&#127464;&#127475; Chinese (&#20013;&#25991;)</h3>
+
+<div class="resource-card">
+  <h4>&#32447;&#24615;&#20195;&#25968; (Linear Algebra) — Chinese Open Resources</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">Chinese</span>
+  <p class="desc">In Chinese, eigenvalues are called &#29305;&#24449;&#20540; (t&egrave;zh&#275;ng zh&iacute;) and eigenvectors are &#29305;&#24449;&#21521;&#37327; (t&egrave;zh&#275;ng xi&agrave;ngli&agrave;ng). MIT OCW materials have been translated into Chinese. Search for "&#32447;&#24615;&#20195;&#25968; &#29305;&#24449;&#20540; &#29305;&#24449;&#21521;&#37327;" on Bilibili (Chinese YouTube) for hundreds of free video lectures.</p>
+  <p><a href="https://www.bilibili.com/video/BV1aW411Q7x1/" target="_blank">&#128279; MIT 18.06 on Bilibili (Chinese subtitles)</a></p>
+</div>
+
+<h3>&#127472;&#127479; Korean (&#54620;&#44397;&#50612;)</h3>
+
+<div class="resource-card">
+  <h4>&#49440;&#54805;&#45824;&#49688;&#54617; (Linear Algebra) — Korean Resources</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">Korean</span>
+  <p class="desc">In Korean, eigenvalues are &#44256;&#50976;&#44050; (goyugap) and eigenvectors are &#44256;&#50976;&#48289;&#53552; (goyubegteo). Many Korean universities offer free lecture notes. Search KOCW (Korea Open CourseWare) for comprehensive Korean-language courses.</p>
+  <p><a href="http://www.kocw.net/home/search/kem498/subjectSearch.do" target="_blank">&#128279; KOCW (Korean OCW) — Search for &#49440;&#54805;&#45824;&#49688;</a></p>
+</div>
+
+<h3>&#127466;&#127480; Spanish (Espa&ntilde;ol)</h3>
+
+<div class="resource-card">
+  <h4>&Aacute;lgebra Lineal — Spanish Language Resources</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">Spanish</span>
+  <p class="desc">In Spanish, eigenvalues are "valores propios" (or "autovalores") and eigenvectors are "vectores propios" (or "autovectores"). Juan Carlos Ponce Campuzano and other Spanish-language educators provide free materials online.</p>
+  <p><a href="https://www.khanacademy.org/math/linear-algebra/alternate-bases/eigen-everything" target="_blank">&#128279; Khan Academy (available in Spanish)</a></p>
+</div>
+
+<h3>&#127462;&#127466; Arabic (&#1575;&#1604;&#1593;&#1585;&#1576;&#1610;&#1577;)</h3>
+
+<div class="resource-card">
+  <h4>&#1575;&#1604;&#1580;&#1576;&#1585; &#1575;&#1604;&#1582;&#1591;&#1610; (Linear Algebra) — Arabic Resources</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">Arabic</span>
+  <p class="desc">In Arabic, eigenvalues are &#1575;&#1604;&#1602;&#1610;&#1605; &#1575;&#1604;&#1584;&#1575;&#1578;&#1610;&#1577; (al-qiyam al-dhatiyya) and eigenvectors are &#1575;&#1604;&#1605;&#1578;&#1580;&#1607;&#1575;&#1578; &#1575;&#1604;&#1584;&#1575;&#1578;&#1610;&#1577; (al-mutajihat al-dhatiyya). Search YouTube for "&#1575;&#1604;&#1602;&#1610;&#1605; &#1575;&#1604;&#1584;&#1575;&#1578;&#1610;&#1577; &#1608;&#1575;&#1604;&#1605;&#1578;&#1580;&#1607;&#1575;&#1578; &#1575;&#1604;&#1584;&#1575;&#1578;&#1610;&#1577;" for Arabic-language tutorials.</p>
+</div>
+
+<h3>&#127465;&#127466; German (Deutsch)</h3>
+
+<div class="resource-card">
+  <h4>Lineare Algebra — German Resources</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-lang">German</span>
+  <p class="desc">In German (where the term originated!), eigenvalues are "Eigenwerte" and eigenvectors are "Eigenvektoren." Jörn Loviscach provides an excellent free video series on YouTube covering "Lineare Algebra" in German.</p>
+</div>
+
+<h3>&#127469;&#127470; Hindi (&#2361;&#2367;&#2306;&#2342;&#2368;)</h3>
+
+<div class="resource-card">
+  <h4>NPTEL — Linear Algebra (Hindi/English)</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-video">Video</span> <span class="tag tag-lang">Hindi</span>
+  <p class="desc">India's National Programme on Technology Enhanced Learning offers complete linear algebra courses in Hindi and English. Covers eigenvalues with applications to engineering. Extremely popular in India.</p>
+  <p><a href="https://nptel.ac.in/" target="_blank">&#128279; NPTEL Portal</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="interactive"><span class="icon">&#128377;&#65039;</span> 11. Interactive Tools &amp; Visualizations</h2>
+
+<div class="resource-card">
+  <h4>Eigenvalue Visualizer — GeoGebra</h4>
+  <span class="tag tag-free">Free</span>
+  <p class="desc">Interactive tool: input any 2x2 matrix and watch the eigenvectors and eigenvalues update in real time. See how changing matrix entries affects the eigenvalues geometrically.</p>
+  <p><a href="https://www.geogebra.org/m/vectREbD" target="_blank">&#128279; Try GeoGebra Visualization</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Matrix Calculator — Symbolab</h4>
+  <span class="tag tag-free">Free</span>
+  <p class="desc">Enter any matrix and get eigenvalues, eigenvectors, and characteristic polynomial computed step-by-step with full working shown.</p>
+  <p><a href="https://www.symbolab.com/solver/matrix-eigenvalues-calculator" target="_blank">&#128279; Symbolab Eigenvalue Calculator</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>WolframAlpha — Eigenvalue Computation</h4>
+  <span class="tag tag-free">Free</span>
+  <p class="desc">Type "eigenvalues {{4,1},{2,3}}" and get instant results with step-by-step solutions. Works for any size matrix.</p>
+  <p><a href="https://www.wolframalpha.com/input?i=eigenvalues+%7B%7B4%2C1%7D%2C%7B2%2C3%7D%7D" target="_blank">&#128279; Try WolframAlpha</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Interactive Linear Algebra (Georgia Tech)</h4>
+  <span class="tag tag-free">Free</span>
+  <p class="desc">Full textbook with embedded interactive demos. Drag vectors and see how they transform, watch eigenvalues change in real time.</p>
+  <p><a href="https://textbooks.math.gatech.edu/ila/" target="_blank">&#128279; Interactive Textbook</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Setosa.io — Eigenvectors and Eigenvalues Explained Visually</h4>
+  <span class="tag tag-free">Free</span>
+  <p class="desc">Beautiful, interactive visual essay that lets you manipulate matrices and see eigenvectors in real time. One of the best visual explanations on the web.</p>
+  <p><a href="https://setosa.io/ev/eigenvectors-and-eigenvalues/" target="_blank">&#128279; Interactive Visualization</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<h2 id="cheatsheets"><span class="icon">&#128203;</span> 12. Cheat Sheets &amp; Quick References</h2>
+
+<div class="resource-card">
+  <h4>The Matrix Cookbook</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-advanced">Advanced</span>
+  <p class="desc">72-page reference of every matrix identity you'll ever need. Section 4 covers eigenvalue relations, spectral decomposition, and matrix function identities. Essential desk reference.</p>
+  <p><a href="https://www.math.uwaterloo.ca/~hwolkowi/matrixcookbook.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Stanford CS229 — Linear Algebra Cheat Sheet</h4>
+  <span class="tag tag-free">Free</span> <span class="tag tag-pdf">PDF</span> <span class="tag tag-intermediate">Intermediate</span>
+  <p class="desc">Compact summary of eigenvalues, matrix decompositions, and their ML applications. Fits the essentials into a few pages.</p>
+  <p><a href="https://cs229.stanford.edu/section/cs229-linalg.pdf" target="_blank">&#128279; Download PDF</a></p>
+</div>
+
+<div class="resource-card">
+  <h4>Wikipedia — Eigenvalues and Eigenvectors</h4>
+  <span class="tag tag-free">Free</span>
+  <p class="desc">Comprehensive reference article with formal proofs, history, applications, and links to related topics. Available in 50+ languages. A good starting point for deep dives.</p>
+  <p><a href="https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors" target="_blank">&#128279; English Wikipedia</a> |
+     <a href="https://ja.wikipedia.org/wiki/%E5%9B%BA%E6%9C%89%E5%80%A4%E3%81%A8%E5%9B%BA%E6%9C%89%E3%83%99%E3%82%AF%E3%83%88%E3%83%AB" target="_blank">&#128279; Japanese (&#26085;&#26412;&#35486;)</a> |
+     <a href="https://zh.wikipedia.org/wiki/%E7%89%B9%E5%BE%81%E5%80%BC%E5%92%8C%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F" target="_blank">&#128279; Chinese (&#20013;&#25991;)</a> |
+     <a href="https://fr.wikipedia.org/wiki/Valeur_propre,_vecteur_propre_et_espace_propre" target="_blank">&#128279; French</a> |
+     <a href="https://de.wikipedia.org/wiki/Eigenwert" target="_blank">&#128279; German</a></p>
+</div>
+
+
+<!-- ================================================================== -->
+<br><hr style="margin-top: 50px; border: 1px solid var(--border);">
+<p style="text-align:center; color:var(--gray); margin-top:20px; font-size: 0.9em;">
+  Compiled March 2026 &bull; All links verified at time of creation &bull; Most resources are free or open access
+</p>
+<p style="text-align:center; color:var(--gray); font-size: 0.85em; margin-top: 8px;">
+  Tip: Start with <strong>3Blue1Brown</strong> for visual intuition, <strong>Khan Academy</strong> for computation practice,<br>
+  <strong>Gilbert Strang (MIT 18.06)</strong> for deep understanding, and <strong>Mathematics for ML</strong> for data science applications.
+</p>
+
+<p style="text-align:center; color:var(--gray); font-size: 0.85em; margin-top: 30px;">
+  &copy; 2026 Sim Vattanac. All rights reserved.
+</p>
+
+</body>
+</html>
