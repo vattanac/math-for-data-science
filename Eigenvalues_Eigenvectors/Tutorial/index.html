@@ -310,8 +310,8 @@
 
   <div class="section-group">Part IV — Worked Examples &amp; Solutions</div>
   <ol start="10">
-    <li><a href="#example1">Worked Example 1 — 2×2 Matrix</a></li>
-    <li><a href="#example2">Worked Example 2 — 3×3 Matrix</a></li>
+    <li><a href="#example1">Worked Example 1 — 2&times;2 Matrix</a></li>
+    <li><a href="#example2">Worked Example 2 — 3&times;3 Matrix</a></li>
     <li><a href="#example-pca">Worked Example 3 — PCA Application</a></li>
     <li><a href="#example-markov">Worked Example 4 — Markov Chain Steady State</a></li>
     <li><a href="#example-diffeq">Worked Example 5 — Differential Equations</a></li>
@@ -427,7 +427,7 @@
 
 <div class="purple-box">
   <div class="label">Key Geometric Insight</div>
-  <p>A 2×2 matrix has (at most) 2 eigenvectors. Think of them as the <strong>two axes</strong> along which the transformation acts purely as stretching. Every other vector is a mix of these two directions and will appear to rotate because its two components stretch by different amounts.</p>
+  <p>A 2&times;2 matrix has (at most) 2 eigenvectors. Think of them as the <strong>two axes</strong> along which the transformation acts purely as stretching. Every other vector is a mix of these two directions and will appear to rotate because its two components stretch by different amounts.</p>
 </div>
 
 
@@ -762,7 +762,7 @@
 <div class="real-world-card">
   <h4>Image Compression (SVD)</h4>
   <span class="field-tag">Computer Science</span> <span class="field-tag">Signal Processing</span>
-  <p><strong>Problem:</strong> A 1000×1000 grayscale image has 1,000,000 pixel values. Store it with much less data.</p>
+  <p><strong>Problem:</strong> A 1000&times;1000 grayscale image has 1,000,000 pixel values. Store it with much less data.</p>
   <p><strong>How eigen helps:</strong> SVD decomposes the image matrix into singular values. Keep only the top \(k\) singular values (and corresponding vectors). With \(k=50\), you reduce storage by ~90% with barely noticeable quality loss. Each singular value tells you how much "information" that component adds.</p>
 </div>
 
@@ -804,7 +804,7 @@
 </div>
 
 <div class="tip-box">
-  <div class="label">Shortcut for 2×2 Matrices</div>
+  <div class="label">Shortcut for 2&times;2 Matrices</div>
   <p>For \(\mathbf{A} = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\), the characteristic equation is always:</p>
   $$\lambda^2 - (a+d)\lambda + (ad - bc) = 0$$
   <p style="margin-bottom:0;">That is: \(\lambda^2 - \text{trace}\cdot\lambda + \det = 0\). You can use the quadratic formula directly!</p>
@@ -834,7 +834,7 @@
 <!-- ================================================================== -->
 <div class="part-divider">Part IV — Worked Examples &amp; Solutions</div>
 
-<h2 id="example1">10. Worked Example 1 — 2×2 Matrix</h2>
+<h2 id="example1">10. Worked Example 1 — 2&times;2 Matrix</h2>
 
 <p><strong>Problem:</strong> Find the eigenvalues and eigenvectors of:</p>
 <div class="math-display">
@@ -893,7 +893,7 @@
 
 
 <!-- ============================================== -->
-<h2 id="example2">11. Worked Example 2 — 3×3 Matrix</h2>
+<h2 id="example2">11. Worked Example 2 — 3&times;3 Matrix</h2>
 
 <p><strong>Problem:</strong> Find the eigenvalues and eigenvectors of:</p>
 <div class="math-display">
@@ -1311,7 +1311,7 @@
 </div>
 
 <div class="step-card">
-  <h4>Problem 6 (Hard) — 3×3 with Repeated Eigenvalue</h4>
+  <h4>Problem 6 (Hard) — 3&times;3 with Repeated Eigenvalue</h4>
   <p>Find eigenvalues and eigenvectors of: \(\mathbf{A} = \begin{pmatrix} 5 & 4 & 2 \\ 4 & 5 & 2 \\ 2 & 2 & 2 \end{pmatrix}\)</p>
   <details>
     <summary>Click to reveal answer</summary>
@@ -1444,6 +1444,10 @@ cond = np.linalg.cond(A)
 </p>
 <p style="text-align:center; color:var(--gray); font-size: 0.9em;">
   Master eigenvalues and eigenvectors, and PCA, spectral methods, differential equations, and dynamical systems will feel natural.
+</p>
+
+<p style="text-align:center; color:var(--gray); font-size: 0.85em; margin-top: 30px;">
+  &copy; 2026 Sim Vattanac. All rights reserved.
 </p>
 
 <script>

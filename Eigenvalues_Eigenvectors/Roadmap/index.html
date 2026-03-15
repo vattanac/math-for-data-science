@@ -361,7 +361,7 @@
     <p><strong>Vector:</strong> An ordered list of numbers. In 2D: \(\mathbf{v} = \begin{pmatrix} 3 \\ -1 \end{pmatrix}\). Think of it as an arrow from the origin to the point \((3, -1)\). Vectors have both <em>magnitude</em> (length) and <em>direction</em>.</p>
     <div class="math-display">$$\text{Length: } \|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}$$</div>
     <p><strong>Matrix:</strong> A rectangular grid of numbers. An \(m \times n\) matrix has \(m\) rows and \(n\) columns. Eigenvalues only apply to <strong>square</strong> matrices (\(n \times n\)).</p>
-    <div class="math-display">$$\mathbf{A} = \begin{pmatrix} 2 & 1 & 0 \\ -1 & 3 & 4 \\ 0 & 5 & -2 \end{pmatrix} \quad \text{(3×3 matrix)}$$</div>
+    <div class="math-display">$$\mathbf{A} = \begin{pmatrix} 2 & 1 & 0 \\ -1 & 3 & 4 \\ 0 & 5 & -2 \end{pmatrix} \quad \text{(3\times 3 matrix)}$$</div>
     <p><strong>Key types:</strong> Identity matrix \(\mathbf{I}\) (1's on diagonal, 0's elsewhere), Zero matrix \(\mathbf{0}\), Diagonal matrix, Symmetric matrix (\(\mathbf{A} = \mathbf{A}^T\)), Transpose (\(\mathbf{A}^T\) = rows become columns).</p>
   </div>
 </div>
@@ -379,7 +379,7 @@
     <p>Each row of \(\mathbf{A}\) gets "dotted" with \(\mathbf{v}\). The result is a new vector.</p>
     <p><strong>Matrix-Matrix Multiplication:</strong> \((\mathbf{A}\mathbf{B})_{ij} = \text{row } i \text{ of } \mathbf{A} \cdot \text{col } j \text{ of } \mathbf{B}\). Requires: columns of \(\mathbf{A}\) = rows of \(\mathbf{B}\). Not commutative: \(\mathbf{A}\mathbf{B} \neq \mathbf{B}\mathbf{A}\) in general!</p>
     <p><strong>Dot Product:</strong> \(\mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2 + \cdots + u_n v_n\). If \(\mathbf{u} \cdot \mathbf{v} = 0\), the vectors are <strong>orthogonal</strong> (perpendicular).</p>
-    <p><strong>Matrix Inverse:</strong> \(\mathbf{A}^{-1}\) exists iff \(\det(\mathbf{A}) \neq 0\). Then \(\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}\). For 2×2:</p>
+    <p><strong>Matrix Inverse:</strong> \(\mathbf{A}^{-1}\) exists iff \(\det(\mathbf{A}) \neq 0\). Then \(\mathbf{A}\mathbf{A}^{-1} = \mathbf{I}\). For 2&times;2:</p>
     <div class="math-display">$$\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$$</div>
   </div>
 </div>
@@ -390,9 +390,9 @@
   <p class="why">Why? The characteristic equation IS a determinant: \(\det(\mathbf{A} - \lambda\mathbf{I}) = 0\). You cannot find eigenvalues without this.</p>
   <div class="what">
     <p><strong>What you need to know:</strong></p>
-    <p><strong>2×2 Determinant:</strong></p>
+    <p><strong>2&times;2 Determinant:</strong></p>
     <div class="math-display">$$\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$$</div>
-    <p><strong>3×3 Determinant:</strong> Use cofactor expansion along any row or column. Most commonly along the first row:</p>
+    <p><strong>3&times;3 Determinant:</strong> Use cofactor expansion along any row or column. Most commonly along the first row:</p>
     <div class="math-display">$$\det\begin{pmatrix} a & b & c \\ d & e & f \\ g & h & i \end{pmatrix} = a(ei-fh) - b(di-fg) + c(dh-eg)$$</div>
     <p><strong>Key properties:</strong> \(\det(\mathbf{A}\mathbf{B}) = \det(\mathbf{A}) \cdot \det(\mathbf{B})\). If \(\det(\mathbf{A}) = 0\), then \(\mathbf{A}\) is <strong>singular</strong> (not invertible, has eigenvalue 0). Swapping two rows flips the sign. Multiplying a row by \(k\) multiplies the determinant by \(k\).</p>
     <p><strong>Connection to eigenvalues:</strong> \(\det(\mathbf{A}) = \lambda_1 \cdot \lambda_2 \cdots \lambda_n\) (the product of all eigenvalues).</p>
@@ -648,7 +648,7 @@
 <div class="topic-card" id="numerical">
   <h4>4.3 Numerical Methods for Eigenvalues <span class="importance important">Important</span></h4>
   <div class="what">
-    <p>For large matrices (millions × millions), you can't solve the characteristic polynomial. Instead:</p>
+    <p>For large matrices (millions &times; millions), you can't solve the characteristic polynomial. Instead:</p>
     <ul>
       <li><strong>Power Method:</strong> Iteratively multiply by \(\mathbf{A}\) to find the dominant eigenvalue. Converges if there's a clear largest eigenvalue. \(\mathbf{x}_{k+1} = \mathbf{A}\mathbf{x}_k / \|\mathbf{A}\mathbf{x}_k\|\)</li>
       <li><strong>Inverse Iteration:</strong> Apply power method to \(\mathbf{A}^{-1}\) to find the smallest eigenvalue.</li>
@@ -757,7 +757,7 @@
 <div class="topic-card" id="python-tools">
   <h4>5.4 Python / NumPy / scikit-learn <span class="importance critical">Critical</span></h4>
   <div class="what">
-    <p>In practice, nobody hand-computes eigenvalues for matrices larger than 3×3. You need to know:</p>
+    <p>In practice, nobody hand-computes eigenvalues for matrices larger than 3&times;3. You need to know:</p>
     <ul>
       <li><strong>NumPy:</strong> <code>np.linalg.eig(A)</code>, <code>np.linalg.eigh(A)</code> (symmetric), <code>np.linalg.svd(A)</code></li>
       <li><strong>SciPy:</strong> <code>scipy.linalg.eig(A)</code>, <code>scipy.sparse.linalg.eigs(A, k=10)</code> (for large sparse matrices — find top \(k\) eigenvalues)</li>
@@ -788,7 +788,7 @@
     <td><strong>1–2</strong></td>
     <td style="color:#e53e3e;">Prerequisites</td>
     <td>Vectors, matrices, matrix multiplication, determinants</td>
-    <td>Compute 10+ determinants (2×2 and 3×3). Multiply matrices by hand.</td>
+    <td>Compute 10+ determinants (2&times;2 and 3&times;3). Multiply matrices by hand.</td>
   </tr>
   <tr>
     <td><strong>3</strong></td>
@@ -800,7 +800,7 @@
     <td><strong>4–5</strong></td>
     <td style="color:#3182ce;">Core Eigen</td>
     <td>Eigenvalue definition, characteristic equation, finding eigenvectors</td>
-    <td>Solve 15+ eigenvalue problems by hand (2×2 and 3×3).</td>
+    <td>Solve 15+ eigenvalue problems by hand (2&times;2 and 3&times;3).</td>
   </tr>
   <tr>
     <td><strong>6</strong></td>
@@ -837,7 +837,7 @@
 <div class="tip-box">
   <div class="label">Professor's Advice</div>
   <p><strong>Don't skip Phase 1.</strong> I've seen many students struggle with eigenvalues not because the concept is hard, but because they're shaky on matrix multiplication, determinants, or row reduction. Spend the time on prerequisites — it pays off enormously.</p>
-  <p style="margin-top:8px;"><strong>Watch 3Blue1Brown FIRST.</strong> Before doing any computation, watch the "Essence of Linear Algebra" series. The visual intuition will make everything click 10× faster.</p>
+  <p style="margin-top:8px;"><strong>Watch 3Blue1Brown FIRST.</strong> Before doing any computation, watch the "Essence of Linear Algebra" series. The visual intuition will make everything click 10&times; faster.</p>
   <p style="margin-top:8px;"><strong>Do problems by hand AND by code.</strong> Hand computation builds understanding. Code handles real-world scale. You need both.</p>
 </div>
 
@@ -851,8 +851,8 @@
 
 <h3 style="color:#e53e3e;">Phase 1 — Prerequisites</h3>
 <ul class="checklist">
-  <li>Can you multiply a 3×3 matrix by a 3×1 vector correctly?</li>
-  <li>Can you compute the determinant of a 3×3 matrix?</li>
+  <li>Can you multiply a 3&times;3 matrix by a 3&times;1 vector correctly?</li>
+  <li>Can you compute the determinant of a 3&times;3 matrix?</li>
   <li>Can you row-reduce a matrix to RREF?</li>
   <li>Can you determine if a set of vectors is linearly independent?</li>
   <li>Can you find the null space of a matrix?</li>
@@ -892,6 +892,10 @@
 </p>
 <p style="text-align:center; color:var(--gray); font-size: 0.85em; margin-top:8px;">
   Complete Learning Roadmap for Eigenvalues &amp; Eigenvectors in Data Science &bull; March 2026
+</p>
+
+<p style="text-align:center; color:var(--gray); font-size: 0.85em; margin-top: 30px;">
+  &copy; 2026 Sim Vattanac. All rights reserved.
 </p>
 
 <script>
